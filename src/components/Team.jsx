@@ -1,0 +1,161 @@
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+
+const Team = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const team = [
+    {
+      name: "Pelli Sree Madhav",
+      role: "CEO & CTO",
+      title: "Chief Executive Officer & Chief Technology Officer",
+      expertise: "AI/ML, Computer Vision, Embedded Systems (ESP32/Arduino), LLM Integration",
+      description: "Leading technical architecture and innovation with expertise in hardware-software integration, YOLO, OpenCV, and FastAPI development",
+      gradient: "from-blue-500 to-cyan-500"
+    },
+    {
+      name: "Nandikonda Shivani Reddy",
+      role: "CPO",
+      title: "Chief Product Officer",
+      expertise: "Front-end Development (React.js, Next.js), UI/UX Design, API Integration",
+      description: "Crafting user-centered products with responsive design and exceptional user experiences using modern web technologies",
+      gradient: "from-primary-500 to-yellow-500"
+    },
+    {
+      name: "Puli Shravya",
+      role: "COO & CFO",
+      title: "Chief Operating Officer & Chief Financial Officer",
+      expertise: "Business Operations, Financial Planning, UI/UX Design, React.js Development",
+      description: "Managing business operations and financial strategy while contributing to front-end development and design",
+      gradient: "from-purple-500 to-pink-500"
+    },
+    {
+      name: "Poonam Mahunta",
+      role: "CMO & CSO",
+      title: "Chief Marketing & Chief Security Officer",
+      expertise: "Machine Learning, Cybersecurity, Marketing Strategy, YOLO & Google Gemini APIs",
+      description: "Driving marketing initiatives and security implementations with deep ML expertise and technical documentation",
+      gradient: "from-green-500 to-emerald-500"
+    }
+  ];
+
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 50 },
+    show: { opacity: 1, y: 0 }
+  };
+
+  return (
+    <section id="team" className="section-padding bg-dark-900/50 relative overflow-hidden" ref={ref}>
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl" />
+      
+      <div className="container-custom relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-6">
+            Our Team
+          </h2>
+          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-8" />
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            A passionate team of <span className="text-primary-500 font-semibold">CSE-AIML students</span> united by innovation
+          </p>
+        </motion.div>
+
+        {/* Team Grid */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "show" : "hidden"}
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16"
+        >
+          {team.map((member, index) => (
+            <motion.div
+              key={index}
+              variants={item}
+              className="glass rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300 group"
+            >
+              <div className={`h-2 bg-gradient-to-r ${member.gradient}`} />
+              <div className="p-8">
+                {/* Avatar Placeholder */}
+                <div className="flex items-start gap-6 mb-6">
+                  <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${member.gradient} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                    <span className="text-3xl font-display font-bold text-white">
+                      {member.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-display font-bold text-white mb-1">
+                      {member.name}
+                    </h3>
+                    <p className={`text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
+                      {member.role}
+                    </p>
+                    <p className="text-sm text-gray-400">
+                      {member.title}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  {member.description}
+                </p>
+
+                {/* Expertise */}
+                <div className="glass rounded-xl p-4 mb-6">
+                  <p className="text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
+                  <p className="text-sm text-gray-300">
+                    {member.expertise}
+                  </p>
+                </div>
+
+                {/* Social Links */}
+                <div className="flex gap-3">
+                  <button className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn">
+                    <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-sm text-gray-300">LinkedIn</span>
+                  </button>
+                  <button className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn">
+                    <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
+                    <span className="text-sm text-gray-300">Email</span>
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Team Note */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="glass rounded-2xl p-6 md:p-8 text-center"
+        >
+          <p className="text-gray-300 text-sm md:text-base italic">
+            <span className="text-primary-500 font-semibold">Note:</span> Our team roles are flexible and evolve as we grow. 
+            We believe in collaborative leadership where everyone contributes across multiple areas to drive our shared vision forward.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Team;
