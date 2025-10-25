@@ -48,9 +48,11 @@ const Navbar = () => {
               onClick={() => scrollToSection('#')}
               className="flex items-center gap-3 group"
             >
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <span className="text-xl font-display font-bold text-white">L</span>
-              </div>
+              <img 
+                src="/logo.svg" 
+                alt="Lutecia Labs" 
+                className="w-10 h-10 group-hover:scale-110 transition-transform"
+              />
               <span className="text-xl font-display font-bold gradient-text hidden sm:block">
                 LUTECIA LABS
               </span>

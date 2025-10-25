@@ -14,15 +14,19 @@ const Team = () => {
       title: "Chief Executive Officer & Chief Technology Officer",
       expertise: "AI/ML, Computer Vision, Embedded Systems (ESP32/Arduino), LLM Integration",
       description: "Leading technical architecture and innovation with expertise in hardware-software integration, YOLO, OpenCV, and FastAPI development",
-      gradient: "from-blue-500 to-cyan-500"
+      gradient: "from-blue-500 to-cyan-500",
+      linkedin: "https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/",
+      email: "sreemadhav.reply@gmail.com"
     },
     {
       name: "Nandikonda Shivani Reddy",
-      role: "CPO",
-      title: "Chief Product Officer",
+      role: "CPO & CIO",
+      title: "Chief Product Officer & Chief Innovation Officer",
       expertise: "Front-end Development (React.js, Next.js), UI/UX Design, API Integration",
       description: "Crafting user-centered products with responsive design and exceptional user experiences using modern web technologies",
-      gradient: "from-primary-500 to-yellow-500"
+      gradient: "from-primary-500 to-yellow-500",
+      linkedin: "https://www.linkedin.com/in/nandikonda-shivani-reddy/",
+      email: "shivanireddynandikonda@gmail.com"
     },
     {
       name: "Puli Shravya",
@@ -30,7 +34,9 @@ const Team = () => {
       title: "Chief Operating Officer & Chief Financial Officer",
       expertise: "Business Operations, Financial Planning, UI/UX Design, React.js Development",
       description: "Managing business operations and financial strategy while contributing to front-end development and design",
-      gradient: "from-purple-500 to-pink-500"
+      gradient: "from-purple-500 to-pink-500",
+      linkedin: "https://www.linkedin.com/in/shravya-puli/",
+      email: "shravyapuli4@gmail.com"
     },
     {
       name: "Poonam Mahunta",
@@ -38,7 +44,9 @@ const Team = () => {
       title: "Chief Marketing & Chief Security Officer",
       expertise: "Machine Learning, Cybersecurity, Marketing Strategy, YOLO & Google Gemini APIs",
       description: "Driving marketing initiatives and security implementations with deep ML expertise and technical documentation",
-      gradient: "from-green-500 to-emerald-500"
+      gradient: "from-green-500 to-emerald-500",
+      linkedin: "https://www.linkedin.com/in/poonam-mahunta-539735373/",
+      email: "poonammahunta450@gmail.com"
     }
   ];
 
@@ -127,14 +135,22 @@ const Team = () => {
 
                 {/* Social Links */}
                 <div className="flex gap-3">
-                  <button className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn">
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn"
+                  >
                     <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
                     <span className="text-sm text-gray-300">LinkedIn</span>
-                  </button>
-                  <button className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn">
+                  </a>
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn"
+                  >
                     <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
                     <span className="text-sm text-gray-300">Email</span>
-                  </button>
+                  </a>
                 </div>
               </div>
             </motion.div>
