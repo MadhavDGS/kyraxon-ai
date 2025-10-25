@@ -11,12 +11,12 @@ const Hero = () => {
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* LiquidEther animated background */}
       <LiquidEther
-        colors={['#d4914d', '#ff9f4d', '#ffc14d']}
-        mouseForce={25}
-        cursorSize={120}
+        colors={['#5227FF', '#FF9FFC', '#B19EEF']}
+        mouseForce={20}
+        cursorSize={100}
         autoDemo={true}
-        autoSpeed={0.4}
-        autoIntensity={2.5}
+        autoSpeed={0.5}
+        autoIntensity={2.2}
         resolution={0.5}
       />
 
