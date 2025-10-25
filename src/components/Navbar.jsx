@@ -49,9 +49,9 @@ const Navbar = () => {
               className="flex items-center gap-3 group"
             >
               <img 
-                src="/logo.svg" 
+                src="/IMG_1641.JPG" 
                 alt="Lutecia Labs" 
-                className="w-10 h-10 group-hover:scale-110 transition-transform"
+                className="w-10 h-10 object-contain group-hover:scale-110 transition-transform"
               />
               <span className="text-xl font-display font-bold gradient-text hidden sm:block">
                 LUTECIA LABS

@@ -31,14 +31,14 @@ const Contact = () => {
     {
       icon: FaEnvelope,
       title: "Email",
-      value: "contact@lutecialabs.com",
-      link: "mailto:contact@lutecialabs.com"
+      value: "lutecialabs@gmail.com",
+      link: "mailto:lutecialabs@gmail.com"
     },
     {
       icon: FaPhone,
       title: "Phone",
-      value: "+91 XXX XXX XXXX",
-      link: "tel:+91XXXXXXXXXX"
+      value: "+91 93912 28193",
+      link: "tel:+919391228193"
     },
     {
       icon: FaMapMarkerAlt,
@@ -76,89 +76,65 @@ const Contact = () => {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Form */}
+          {/* Quick Connect */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass rounded-3xl p-8"
+            className="space-y-8"
           >
-            <h3 className="text-2xl font-display font-bold text-white mb-6">
-              Send us a Message
-            </h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-xl glass border border-white/10 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 text-white placeholder-gray-500 transition-all"
-                  placeholder="Your name"
-                />
-              </div>
+            <div className="glass rounded-3xl p-8">
+              <h3 className="text-2xl font-display font-bold text-white mb-6">
+                Let's Build Something Amazing
+              </h3>
+              <p className="text-gray-300 mb-8">
+                Ready to transform your ideas into reality? Our team is here to help you leverage AI and innovation.
+              </p>
               
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-xl glass border border-white/10 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 text-white placeholder-gray-500 transition-all"
-                  placeholder="your.email@example.com"
-                />
+              <div className="space-y-4">
+                <a
+                  href="mailto:lutecialabs@gmail.com"
+                  className="block w-full px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:shadow-primary-500/50 transition-all duration-300 hover:scale-[1.02] group text-center"
+                >
+                  <FaEnvelope className="inline-block mr-2" />
+                  Email Us Now
+                  <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+                
+                <a
+                  href="tel:+919391228193"
+                  className="block w-full px-8 py-4 glass glass-hover text-white rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] group text-center border border-primary-500/30"
+                >
+                  <FaPhone className="inline-block mr-2 text-primary-500" />
+                  Call Us
+                  <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                </a>
               </div>
-              
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-xl glass border border-white/10 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 text-white placeholder-gray-500 transition-all"
-                  placeholder="How can we help?"
-                />
+            </div>
+
+            <div className="glass rounded-3xl p-8">
+              <h3 className="text-xl font-display font-bold text-white mb-6">
+                Why Partner With Us?
+              </h3>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="text-center">
+                  <div className="text-3xl font-bold gradient-text mb-2">5+</div>
+                  <div className="text-sm text-gray-400">Hackathon Wins</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold gradient-text mb-2">2</div>
+                  <div className="text-sm text-gray-400">Active Projects</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold gradient-text mb-2">24/7</div>
+                  <div className="text-sm text-gray-400">Innovation</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold gradient-text mb-2">100%</div>
+                  <div className="text-sm text-gray-400">Dedication</div>
+                </div>
               </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 rounded-xl glass border border-white/10 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 text-white placeholder-gray-500 transition-all resize-none"
-                  placeholder="Your message..."
-                />
-              </div>
-              
-              <button
-                type="submit"
-                className="w-full px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:shadow-primary-500/50 transition-all duration-300 hover:scale-[1.02] group"
-              >
-                Send Message
-                <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-            </form>
+            </div>
           </motion.div>
 
           {/* Contact Info */}
@@ -211,23 +187,16 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="glass rounded-3xl p-8">
+            <div className="glass rounded-3xl p-8 bg-gradient-to-br from-primary-500/10 to-primary-600/5 border border-primary-500/20">
               <h3 className="text-xl font-display font-bold text-white mb-4">
-                Office Hours
+                🚀 Ready to Innovate?
               </h3>
-              <div className="space-y-2 text-gray-300">
-                <p className="flex justify-between">
-                  <span className="text-gray-400">Monday - Friday:</span>
-                  <span>9:00 AM - 6:00 PM</span>
-                </p>
-                <p className="flex justify-between">
-                  <span className="text-gray-400">Saturday:</span>
-                  <span>10:00 AM - 4:00 PM</span>
-                </p>
-                <p className="flex justify-between">
-                  <span className="text-gray-400">Sunday:</span>
-                  <span className="text-primary-500">Closed</span>
-                </p>
+              <p className="text-gray-300 mb-4">
+                Join us in building the future with AI-powered solutions that make a difference.
+              </p>
+              <div className="flex items-center gap-2 text-primary-500 font-medium">
+                <span>Let's connect</span>
+                <span className="animate-pulse">→</span>
               </div>
             </div>
           </motion.div>

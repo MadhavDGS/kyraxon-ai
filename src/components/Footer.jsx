@@ -87,15 +87,15 @@ const Footer = () => {
             <div className="space-y-3 text-gray-400">
               <p className="flex items-start gap-2">
                 <span className="text-primary-500 mt-1">📧</span>
-                <span>contact@lutecialabs.com</span>
+                <span>lutecialabs@gmail.com</span>
               </p>
               <p className="flex items-start gap-2">
-                <span className="text-primary-500 mt-1">📍</span>
+                <span className="text-primary-500 mt-1">�</span>
+                <span>+91 93912 28193</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <span className="text-primary-500 mt-1">�</span>
                 <span>Hyderabad, India</span>
-              </p>
-              <p className="flex items-start gap-2">
-                <span className="text-primary-500 mt-1">🕒</span>
-                <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ const Footer = () => {
             <p className="flex items-center gap-2">
               © {currentYear} Lutecia Labs. Made with
               <FaHeart className="text-primary-500 animate-pulse" />
-              by CSE-AIML Students
+              Innovating the Future
             </p>
             <div className="flex gap-6">
               <button className="hover:text-primary-500 transition-colors">

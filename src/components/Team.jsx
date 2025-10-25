@@ -16,7 +16,8 @@ const Team = () => {
       description: "Leading technical architecture and innovation with expertise in hardware-software integration, YOLO, OpenCV, and FastAPI development",
       gradient: "from-blue-500 to-cyan-500",
       linkedin: "https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/",
-      email: "sreemadhav.reply@gmail.com"
+      email: "sreemadhav.reply@gmail.com",
+      image: "https://media.licdn.com/dms/image/v2/D4D03AQEE3ANk3AqfJA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1726166252124?e=1762992000&v=beta&t=IwndV7LyqRQC2o3A8H-_TT-xWuajKMn6m0Rt9zOj3Lk"
     },
     {
       name: "Nandikonda Shivani Reddy",
@@ -26,7 +27,8 @@ const Team = () => {
       description: "Crafting user-centered products with responsive design and exceptional user experiences using modern web technologies",
       gradient: "from-primary-500 to-yellow-500",
       linkedin: "https://www.linkedin.com/in/nandikonda-shivani-reddy/",
-      email: "shivanireddynandikonda@gmail.com"
+      email: "shivanireddynandikonda@gmail.com",
+      image: "https://media.licdn.com/dms/image/v2/D5635AQFqt24c8ILvyA/profile-framedphoto-shrink_800_800/B56Zcgpz_MHEAg-/0/1748599521600?e=1761994800&v=beta&t=m6OzW2S-pGtiwbSvOuhScawABCDR5mXH0BZj6JhN6_w"
     },
     {
       name: "Puli Shravya",
@@ -36,7 +38,8 @@ const Team = () => {
       description: "Managing business operations and financial strategy while contributing to front-end development and design",
       gradient: "from-purple-500 to-pink-500",
       linkedin: "https://www.linkedin.com/in/shravya-puli/",
-      email: "shravyapuli4@gmail.com"
+      email: "shravyapuli4@gmail.com",
+      image: "https://media.licdn.com/dms/image/v2/D5622AQHw_XGxJ1OcSA/feedshare-shrink_2048_1536/B56Zku9VT4I0A0-/0/1757429480204?e=1762992000&v=beta&t=ECp9WZ3OptRQSP8_AlZRTHsmaBGYzjKxjl0dTlJ8olw"
     },
     {
       name: "Poonam Mahunta",
@@ -46,7 +49,8 @@ const Team = () => {
       description: "Driving marketing initiatives and security implementations with deep ML expertise and technical documentation",
       gradient: "from-green-500 to-emerald-500",
       linkedin: "https://www.linkedin.com/in/poonam-mahunta-539735373/",
-      email: "poonammahunta450@gmail.com"
+      email: "poonammahunta450@gmail.com",
+      image: "https://media.licdn.com/dms/image/v2/D4E03AQFBq2uIcHTdaw/profile-displayphoto-scale_400_400/B4EZgOMimZGcAg-/0/1752584828219?e=1762992000&v=beta&t=g0ntSFsjrVfHYAjMWgqMDxa_QcT8CkjLnF6bOTJsKHc"
     }
   ];
 
@@ -100,12 +104,14 @@ const Team = () => {
             >
               <div className={`h-2 bg-gradient-to-r ${member.gradient}`} />
               <div className="p-8">
-                {/* Avatar Placeholder */}
+                {/* Avatar */}
                 <div className="flex items-start gap-6 mb-6">
-                  <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${member.gradient} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
-                    <span className="text-3xl font-display font-bold text-white">
-                      {member.name.split(' ').map(n => n[0]).join('')}
-                    </span>
+                  <div className={`w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ring-2 ring-transparent group-hover:ring-primary-500/50`}>
+                    <img 
+                      src={member.image} 
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-display font-bold text-white mb-1">

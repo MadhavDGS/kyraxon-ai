@@ -25,3 +25,4 @@ dist-ssr
 details/
 node_modules/
 dist/
+.vercel
