@@ -10,15 +10,19 @@ const Hero = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* LiquidEther animated background */}
-      <LiquidEther
-        colors={['#5227FF', '#FF9FFC', '#B19EEF']}
-        mouseForce={20}
-        cursorSize={100}
-        autoDemo={true}
-        autoSpeed={0.5}
-        autoIntensity={2.2}
-        resolution={0.5}
-      />
+      <div className="absolute inset-0 w-full h-full">
+        <LiquidEther
+          colors={['#d4914d', '#f4a261', '#e76f51']}
+          mouseForce={20}
+          cursorSize={100}
+          autoDemo={true}
+          autoSpeed={0.5}
+          autoIntensity={2.2}
+          resolution={0.5}
+          className="w-full h-full"
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div

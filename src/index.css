@@ -16,13 +16,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Hide cursor on desktop only */
-  @media (min-width: 768px) {
-    * {
-      cursor: none !important;
-    }
-  }
-
   /* Smooth scrollbar */
   ::-webkit-scrollbar {
     width: 10px;

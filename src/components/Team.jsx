@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
-import MagicBento from './MagicBento';
 
 const Team = () => {
   const ref = useRef(null);
@@ -101,78 +100,66 @@ const Team = () => {
             <motion.div
               key={index}
               variants={item}
+              className="glass rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 hover:border-primary-500/30 transition-all duration-300 group shadow-xl hover:shadow-2xl hover:shadow-primary-500/10"
             >
-              <MagicBento
-                textAutoHide={true}
-                enableStars={true}
-                enableSpotlight={true}
-                enableBorderGlow={true}
-                enableTilt={true}
-                enableMagnetism={true}
-                clickEffect={true}
-                spotlightRadius={300}
-                particleCount={12}
-                glowColor="212, 145, 77"
-              >
-                <div className="p-6 sm:p-8">
-                  <div className={`h-1.5 sm:h-2 bg-gradient-to-r ${member.gradient} rounded-t-3xl -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6`} />
-                  
-                  {/* Avatar */}
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-6">
-                    <div className={`w-24 h-24 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden flex-shrink-0 transition-transform duration-300 ring-4 ring-transparent hover:ring-primary-500/50 shadow-xl hover:scale-110`}>
-                      <img 
-                        src={member.image} 
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 text-center sm:text-left">
-                      <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-1 sm:mb-2">
-                        {member.name}
-                      </h3>
-                      <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
-                        {member.role}
-                      </p>
-                      <p className="text-xs sm:text-sm text-gray-400">
-                        {member.title}
-                      </p>
-                    </div>
+              <div className="p-6 sm:p-8">
+                <div className={`h-1.5 sm:h-2 bg-gradient-to-r ${member.gradient} rounded-t-3xl -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6`} />
+                
+                {/* Avatar */}
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-6">
+                  <div className={`w-24 h-24 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden flex-shrink-0 transition-transform duration-300 ring-4 ring-transparent group-hover:ring-primary-500/50 shadow-xl group-hover:scale-110`}>
+                    <img 
+                      src={member.image} 
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-
-                  {/* Description */}
-                  <p className="text-sm sm:text-base text-gray-300 mb-4 leading-relaxed text-center sm:text-left">
-                    {member.description}
-                  </p>
-
-                  {/* Expertise */}
-                  <div className="glass rounded-xl p-3 sm:p-4 mb-6 border border-white/5">
-                    <p className="text-xs sm:text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
-                    <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                      {member.expertise}
+                  <div className="flex-1 text-center sm:text-left">
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-1 sm:mb-2">
+                      {member.name}
+                    </h3>
+                    <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
+                      {member.role}
+                    </p>
+                    <p className="text-xs sm:text-sm text-gray-400">
+                      {member.title}
                     </p>
                   </div>
-
-                  {/* Social Links */}
-                  <div className="flex gap-3">
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
-                    >
-                      <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
-                      <span className="text-xs sm:text-sm text-gray-300 font-medium">LinkedIn</span>
-                    </a>
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
-                    >
-                      <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
-                      <span className="text-xs sm:text-sm text-gray-300 font-medium">Email</span>
-                    </a>
-                  </div>
                 </div>
-              </MagicBento>
+
+                {/* Description */}
+                <p className="text-sm sm:text-base text-gray-300 mb-4 leading-relaxed text-center sm:text-left">
+                  {member.description}
+                </p>
+
+                {/* Expertise */}
+                <div className="glass rounded-xl p-3 sm:p-4 mb-6 border border-white/5">
+                  <p className="text-xs sm:text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    {member.expertise}
+                  </p>
+                </div>
+
+                {/* Social Links */}
+                <div className="flex gap-3">
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
+                  >
+                    <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
+                    <span className="text-xs sm:text-sm text-gray-300 font-medium">LinkedIn</span>
+                  </a>
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
+                  >
+                    <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
+                    <span className="text-xs sm:text-sm text-gray-300 font-medium">Email</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
           ))}
         </motion.div>
