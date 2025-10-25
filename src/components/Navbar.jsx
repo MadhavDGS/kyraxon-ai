@@ -38,7 +38,7 @@ const Navbar = () => {
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'glass shadow-lg py-4' : 'bg-transparent py-6'
+          isScrolled ? 'glass shadow-lg py-3 sm:py-4' : 'bg-transparent py-4 sm:py-6'
         }`}
       >
         <div className="container-custom">
@@ -46,25 +46,25 @@ const Navbar = () => {
             {/* Logo */}
             <button
               onClick={() => scrollToSection('#')}
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-2 sm:gap-3 group"
             >
               <img 
                 src="/IMG_1641.JPG" 
                 alt="Lutecia Labs" 
-                className="w-10 h-10 object-contain group-hover:scale-110 transition-transform"
+                className="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-110 transition-transform"
               />
-              <span className="text-xl font-display font-bold gradient-text hidden sm:block">
+              <span className="text-lg sm:text-xl font-display font-bold gradient-text hidden sm:block">
                 LUTECIA LABS
               </span>
             </button>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-6 lg:gap-8">
               {navLinks.map((link, index) => (
                 <button
                   key={index}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-gray-300 hover:text-primary-500 font-medium transition-colors relative group"
+                  className="text-gray-300 hover:text-primary-500 font-medium transition-colors relative group text-sm lg:text-base"
                 >
                   {link.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300" />
@@ -75,7 +75,7 @@ const Navbar = () => {
             {/* CTA Button (Desktop) */}
             <button
               onClick={() => scrollToSection('#contact')}
-              className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-primary-500/50 transition-all duration-300 hover:scale-105"
+              className="hidden md:block px-5 lg:px-6 py-2 lg:py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-primary-500/50 transition-all duration-300 hover:scale-105 text-sm lg:text-base"
             >
               Let's Talk
             </button>
@@ -83,7 +83,7 @@ const Navbar = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden w-10 h-10 rounded-lg glass glass-hover flex items-center justify-center text-xl text-primary-500"
+              className="md:hidden w-10 h-10 rounded-lg glass glass-hover flex items-center justify-center text-lg text-primary-500"
             >
               {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
             </button>

@@ -71,20 +71,20 @@ const Team = () => {
 
   return (
     <section id="team" className="section-padding bg-dark-900/50 relative overflow-hidden" ref={ref}>
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-primary-500/5 rounded-full blur-3xl" />
       
       <div className="container-custom relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-4 sm:mb-6">
             Our Team
           </h2>
-          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-8" />
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <div className="h-1 w-20 sm:w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-6 sm:mb-8" />
+          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
             A passionate team of <span className="text-primary-500 font-semibold">CSE-AIML students</span> united by innovation
           </p>
         </motion.div>
@@ -94,47 +94,47 @@ const Team = () => {
           variants={container}
           initial="hidden"
           animate={isInView ? "show" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16"
         >
           {team.map((member, index) => (
             <motion.div
               key={index}
               variants={item}
-              className="glass rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300 group"
+              className="glass rounded-2xl sm:rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/20 transition-all duration-500 group"
             >
-              <div className={`h-2 bg-gradient-to-r ${member.gradient}`} />
-              <div className="p-8">
+              <div className={`h-1.5 sm:h-2 bg-gradient-to-r ${member.gradient}`} />
+              <div className="p-6 sm:p-8">
                 {/* Avatar */}
-                <div className="flex items-start gap-6 mb-6">
-                  <div className={`w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ring-2 ring-transparent group-hover:ring-primary-500/50`}>
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-6">
+                  <div className={`w-24 h-24 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ring-4 ring-transparent group-hover:ring-primary-500/50 shadow-xl`}>
                     <img 
                       src={member.image} 
                       alt={member.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-display font-bold text-white mb-1">
+                  <div className="flex-1 text-center sm:text-left">
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-1 sm:mb-2">
                       {member.name}
                     </h3>
-                    <p className={`text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
+                    <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
                       {member.role}
                     </p>
-                    <p className="text-sm text-gray-400">
+                    <p className="text-xs sm:text-sm text-gray-400">
                       {member.title}
                     </p>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-gray-300 mb-4 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-300 mb-4 leading-relaxed text-center sm:text-left">
                   {member.description}
                 </p>
 
                 {/* Expertise */}
-                <div className="glass rounded-xl p-4 mb-6">
-                  <p className="text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
-                  <p className="text-sm text-gray-300">
+                <div className="glass rounded-xl p-3 sm:p-4 mb-6 border border-white/5">
+                  <p className="text-xs sm:text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                     {member.expertise}
                   </p>
                 </div>
@@ -145,17 +145,17 @@ const Team = () => {
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn"
+                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
                   >
-                    <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
-                    <span className="text-sm text-gray-300">LinkedIn</span>
+                    <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
+                    <span className="text-xs sm:text-sm text-gray-300 font-medium">LinkedIn</span>
                   </a>
                   <a
                     href={`mailto:${member.email}`}
-                    className="flex-1 glass glass-hover rounded-lg py-2 px-4 flex items-center justify-center gap-2 group/btn"
+                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
                   >
-                    <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform" />
-                    <span className="text-sm text-gray-300">Email</span>
+                    <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
+                    <span className="text-xs sm:text-sm text-gray-300 font-medium">Email</span>
                   </a>
                 </div>
               </div>
@@ -168,9 +168,9 @@ const Team = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="glass rounded-2xl p-6 md:p-8 text-center"
+          className="glass rounded-xl sm:rounded-2xl p-6 sm:p-8 text-center border border-white/5 shadow-xl"
         >
-          <p className="text-gray-300 text-sm md:text-base italic">
+          <p className="text-gray-300 text-sm sm:text-base leading-relaxed italic">
             <span className="text-primary-500 font-semibold">Note:</span> Our team roles are flexible and evolve as we grow. 
             We believe in collaborative leadership where everyone contributes across multiple areas to drive our shared vision forward.
           </p>
