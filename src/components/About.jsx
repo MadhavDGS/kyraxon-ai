@@ -30,10 +30,10 @@ export default function About() {
           {/* Label + Heading row */}
           <motion.div variants={fadeUp} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 32, marginBottom: 72 }}>
             <div>
-              <span className="label" style={{ display: 'block', marginBottom: 20 }}>Who we are</span>
+              <span className="label" style={{ display: 'block', marginBottom: 20 }}>Our Philosophy</span>
               <h2 className="display" style={{ fontSize: 'clamp(2.2rem, 5vw, 5rem)', color: 'var(--text)', maxWidth: '18ch' }}>
-                Built by builders.<br />
-                <span className="gold-gradient">Registered. Real.</span>
+                The Vanguard of<br />
+                <span className="gold-gradient">Neural Intelligence.</span>
               </h2>
             </div>
             <div style={{ maxWidth: 440, paddingTop: 16 }}>
