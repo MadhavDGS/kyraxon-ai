@@ -1,5 +1,25 @@
-import { motion } from 'framer-motion';
+import { motion, animate, useInView } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
+import { useEffect, useRef, useState } from 'react';
+
+function AnimatedCounter({ from = 0, to, suffix = '' }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  const [val, setVal] = useState(from);
+  
+  useEffect(() => {
+    if (inView) {
+      const controls = animate(from, to, {
+        duration: 2,
+        ease: "easeOut",
+        onUpdate: (v) => setVal(Math.floor(v))
+      });
+      return () => controls.stop();
+    }
+  }, [inView, from, to]);
+  
+  return <span ref={ref}>{val}{suffix}</span>;
+}
 
 const container = {
   hidden: {},
@@ -142,10 +162,10 @@ export default function Hero() {
             }}
           >
             {[
-              { n: '3',    l: 'Client Deliveries' },
-              { n: '15+',  l: 'Combined Projects' },
-              { n: '10+',  l: 'National Wins'     },
-              { n: '2',    l: 'Patents Filed'     },
+              { to: 3,  suf: '',  l: 'Client Deliveries' },
+              { to: 15, suf: '+', l: 'Combined Projects' },
+              { to: 10, suf: '+', l: 'National Wins'     },
+              { to: 2,  suf: '',  l: 'Patents Filed'     },
             ].map((s, i) => (
               <div
                 key={i}
@@ -164,7 +184,7 @@ export default function Hero() {
                   color: 'var(--gold)',
                   marginBottom: 6,
                 }}>
-                  {s.n}
+                  <AnimatedCounter from={0} to={s.to} suffix={s.suf} />
                 </div>
                 <div style={{
                   fontFamily: 'JetBrains Mono, monospace',
@@ -181,6 +201,31 @@ export default function Hero() {
 
         </motion.div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        style={{
+          position: 'absolute',
+          bottom: 24,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 8,
+          pointerEvents: 'none'
+        }}
+      >
+        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Scroll</span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
+          style={{ width: 1, height: 24, background: 'linear-gradient(to bottom, var(--gold), transparent)' }}
+        />
+      </motion.div>
 
       {/* Bottom border */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, background: 'var(--border)' }} />

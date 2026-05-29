@@ -110,35 +110,36 @@ export default function Team() {
                 <span className="label" style={{ color: 'var(--text-secondary)', paddingTop: 6 }}>{m.index}</span>
 
                 {/* Avatar */}
-                <div style={{ flexShrink: 0 }}>
+                <div style={{ flexShrink: 0, width: 52, height: 52, borderRadius: 2, border: '1px solid var(--border)', overflow: 'hidden', background: 'var(--surface)' }}>
                   {m.image ? (
                     <img
                       src={m.image}
                       alt={m.name}
                       style={{
-                        width: 52, height: 52,
-                        borderRadius: 2,
+                        width: '100%', height: '100%',
                         objectFit: 'cover',
-                        border: '1px solid var(--border)',
                         filter: 'grayscale(100%)',
-                        transition: 'filter 0.3s ease',
+                        transition: 'filter 0.3s ease, transform 0.4s ease',
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.filter = 'grayscale(0%)'}
-                      onMouseLeave={(e) => e.currentTarget.style.filter = 'grayscale(100%)'}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.filter = 'grayscale(0%)';
+                        e.currentTarget.style.transform = 'scale(1.15)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.filter = 'grayscale(100%)';
+                        e.currentTarget.style.transform = 'scale(1)';
+                      }}
                       onError={(e) => {
                         e.target.style.display = 'none';
                         const el = document.createElement('div');
                         el.innerText = m.name[0];
-                        el.style.cssText = 'width:52px;height:52px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.2rem;color:var(--gold);border-radius:2px;';
+                        el.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.2rem;color:var(--gold);';
                         e.target.parentNode.appendChild(el);
                       }}
                     />
                   ) : (
                     <div style={{
-                      width: 52, height: 52,
-                      background: 'var(--surface)',
-                      border: '1px solid var(--border)',
-                      borderRadius: 2,
+                      width: '100%', height: '100%',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontFamily: 'Syne',
                       fontSize: '1.2rem',

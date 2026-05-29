@@ -15,11 +15,29 @@ const scroll = (href) => {
 };
 
 export default function Navbar() {
-  const [scrolled,    setScrolled]    = useState(false);
-  const [menuOpen,    setMenuOpen]    = useState(false);
+  const [scrolled,      setScrolled]      = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+
+      // Track active section
+      const sections = ['about', 'services', 'projects', 'team', 'contact'];
+      let current = '';
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+            current = section;
+            break;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -74,7 +92,7 @@ export default function Navbar() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: 'var(--text-secondary)',
+                    color: activeSection === l.href.substring(1) ? 'var(--gold)' : 'var(--text-secondary)',
                     fontFamily: 'Plus Jakarta Sans, sans-serif',
                     fontSize: '0.85rem',
                     fontWeight: 500,
@@ -82,8 +100,8 @@ export default function Navbar() {
                     transition: 'color 0.2s',
                     padding: '8px 0',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+                  onMouseEnter={(e) => { if (activeSection !== l.href.substring(1)) e.currentTarget.style.color = 'var(--text)'; }}
+                  onMouseLeave={(e) => { if (activeSection !== l.href.substring(1)) e.currentTarget.style.color = 'var(--text-secondary)'; }}
                 >
                   {l.label}
                 </button>

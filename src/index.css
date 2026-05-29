@@ -131,7 +131,7 @@ body.light-theme {
 
   /* Gold gradient text */
   .gold-gradient {
-    background: linear-gradient(135deg, #e8c96e 0%, #c9a84c 50%, #a8862a 100%);
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -197,7 +197,8 @@ body.light-theme {
 
   .btn-primary:hover {
     background: var(--gold-light);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4);
   }
 
   .btn-outline {
@@ -215,12 +216,14 @@ body.light-theme {
     border: 1px solid var(--border);
     border-radius: 1px;
     cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
   }
 
   .btn-outline:hover {
     border-color: var(--gold);
     color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 168, 76, 0.15);
   }
 
   /* Tag */
