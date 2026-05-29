@@ -183,7 +183,7 @@ body.light-theme {
     gap: 8px;
     padding: 14px 32px;
     background: var(--gold);
-    color: #000;
+    color: var(--bg);
     font-family: 'Syne', sans-serif;
     font-weight: 700;
     font-size: 0.875rem;
@@ -192,7 +192,7 @@ body.light-theme {
     border: none;
     border-radius: 1px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
   }
 
   .btn-primary:hover {
