@@ -1,0 +1,34 @@
+PULI SHRAVYA
+Hyderabad, India
++91 73311 42509 shravyapuli4@gmail.com shravya puli
+SUMMARY
+• Developed an AI-driven Nutritionist system using AIML to automate personalized health recommendations.
+• Built an AI Real-Time Sign Language Translator with spaCy and Vosk, enhancing accessibility for the
+hearing-impaired.
+• Front-end focused with strong UI/UX, responsive design, and cross-platform compatibility.
+• Recognized for leadership and teamwork in hackathons and student technical communities.
+PROJECTS
+AI Powered Real-Time Sign Language Translation Feb 2025
+Translates spoken language into sign gestures using spaCy and Vodka. Multi-language support and accessibility-
+focused UI.
+AI Driven Nutritionist
+ML-based diet recommendation system designed for personalized and accessible health guidance.
+Synapse AR
+munication tools.
+Smart assistive glasses (hackathon project) built to aid elderly users in real-time with safety, health, and com-
+EDUCATION
+B.Tech in Computer Science Engineering (AIML)
+Guru Nanak Institutions Technical Campus CGPA: 8.7
+Intermediate (MPC) – KLN Junior College Score: 984 / 1000
+2021–Present
+2019–2021
+TECHNICAL SKILLS
+• Programming: Python, Java, HTML, CSS
+• Web: React.js, Next.js, API Integration
+• Tools: Git
+• Dev Skills: UI/UX Design, Responsive Development
+• Soft Skills: Problem Solving, Teamwork, Leadership
+ACHIEVEMENTS
+• Winner – SUDHEE Hackathon (CBIT): Built multilingual AI-powered sign translator using spaCy and
+Vodka.
+• 2nd Prize – MJCET Hackathon: Developed “Synapse AR”, AI smart glasses for elderly assistance.

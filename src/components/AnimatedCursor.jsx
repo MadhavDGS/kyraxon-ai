@@ -1,111 +1,91 @@
 import { useEffect, useState } from 'react';
+import { motion, useSpring } from 'framer-motion';
 
 const AnimatedCursor = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+
+  const cursorX = useSpring(0, { stiffness: 1000, damping: 50 });
+  const cursorY = useSpring(0, { stiffness: 1000, damping: 50 });
+
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
+    // Only enable on devices that have a precise pointer (no touch screens)
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setIsTouch(true);
+      return;
+    }
+
     const handleMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
+      setMousePosition({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX - (isHovering ? 30 : 20));
+      cursorY.set(e.clientY - (isHovering ? 30 : 20));
     };
 
-    const handleMouseEnter = (e) => {
+    const handleMouseOver = (e) => {
       const target = e.target;
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.closest('a') ||
-        target.closest('button')
-      ) {
-        setIsPointer(true);
+      if (target.tagName === 'A' || 
+          target.tagName === 'BUTTON' || 
+          target.closest('a') ||
+          target.closest('button') ||
+          target.closest('[data-cursor-hover]')) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
       }
-    };
-
-    const handleMouseLeave = () => {
-      setIsPointer(false);
-    };
-
-    const handleMouseOut = (e) => {
-      if (e.relatedTarget === null) {
-        setIsHidden(true);
-      }
-    };
-
-    const handleMouseOver = () => {
-      setIsHidden(false);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseenter', handleMouseEnter, true);
-    document.addEventListener('mouseleave', handleMouseLeave, true);
-    document.addEventListener('mouseout', handleMouseOut);
-    document.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mouseover', handleMouseOver);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseenter', handleMouseEnter, true);
-      document.removeEventListener('mouseleave', handleMouseLeave, true);
-      document.removeEventListener('mouseout', handleMouseOut);
-      document.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, []);
+  }, [cursorX, cursorY, isHovering]);
+
+  if (isTouch) return null;
 
   return (
     <>
-      {/* Main cursor dot */}
-      <div
-        className={`fixed pointer-events-none z-[9999] transition-opacity duration-300 ${
-          isHidden ? 'opacity-0' : 'opacity-100'
-        }`}
+      <motion.div
+        className="fixed pointer-events-none z-[9999] mix-blend-difference"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          transform: 'translate(-50%, -50%)',
+          x: cursorX,
+          y: cursorY,
+          width: isHovering ? '60px' : '40px',
+          height: isHovering ? '60px' : '40px',
         }}
       >
-        <div
-          className={`transition-all duration-150 ${
-            isPointer ? 'w-2 h-2' : 'w-1.5 h-1.5'
-          } bg-primary-500 rounded-full`}
-        />
-      </div>
-
-      {/* Cursor ring */}
-      <div
-        className={`fixed pointer-events-none z-[9998] transition-all duration-300 ${
-          isHidden ? 'opacity-0' : 'opacity-100'
-        }`}
+        <svg
+          viewBox="0 0 50 50"
+          style={{ width: '100%', height: '100%' }}
+        >
+          <circle
+            cx="25"
+            cy="25"
+            r="8"
+            style={{
+              fill: '#c9a84c', // Gold theme instead of white
+              transform: isHovering ? 'scale(2.5)' : 'scale(1)',
+              transformOrigin: 'center',
+              transition: 'transform 0.3s ease-out',
+            }}
+          />
+        </svg>
+      </motion.div>
+      <motion.div
+        className="fixed pointer-events-none z-[9999]"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          transform: 'translate(-50%, -50%)',
+          x: mousePosition.x - 4,
+          y: mousePosition.y - 4,
+          width: '8px',
+          height: '8px',
         }}
       >
-        <div
-          className={`transition-all duration-300 border-2 rounded-full ${
-            isPointer
-              ? 'w-12 h-12 border-primary-500 bg-primary-500/10'
-              : 'w-8 h-8 border-primary-500/50'
-          }`}
-        />
-      </div>
-
-      {/* Glow effect */}
-      <div
-        className={`fixed pointer-events-none z-[9997] transition-opacity duration-500 ${
-          isHidden ? 'opacity-0' : 'opacity-100'
-        }`}
-        style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          transform: 'translate(-50%, -50%)',
-        }}
-      >
-        <div className="w-24 h-24 bg-primary-500/20 rounded-full blur-2xl" />
-      </div>
+        <div style={{ width: '100%', height: '100%', backgroundColor: '#c9a84c', borderRadius: '9999px' }} />
+      </motion.div>
     </>
   );
 };

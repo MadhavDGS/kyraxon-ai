@@ -1,0 +1,81 @@
+NANDIKONDA SHIVANI REDDY
+Hyderabad, India
+Phone: +917416994961 Email: shivanireddynandikonda@gmail.com LinkedIn: shivani
+SUMMARY
+• Developed an Audio to Sign Language project leveraging AI to enhance communication for the hearing-
+impaired.
+• Created a SpaceX Launch Tracker by integrating real-time APIs for dynamic web experiences.
+• Applied AI/ML techniques to develop innovative automation and accessibility solutions.
+• Specialized in front-end development with a focus on responsive UI/UX and interactive web applications.
+• Demonstrated leadership as a Class Representative and active core member in technical communities.
+PROJECTS
+• SpaceX Launch Tracker Dec 2024
+◦ Developed a real-time web application to provide live updates on SpaceX launches
+◦ Integrated RESTful APIs to dynamically fetch and display mission details
+◦ Designed an interactive user-friendly interface for an optimal experience
+• AI-Powered Real-Time Sign Language Translation Feb 2025
+◦ Developed an application that translates spoken language into sign language gestures using AI-based
+recognition techniques
+◦ Designed an intuitive UI to improve accessibility for the hearing-impaired
+EDUCATION
+• Guru Nanak Institutions Technical Campus ◦ Bachelor of Technology in Computer Science | CGPA: 8.9
+• Sri Chaitanya Junior Kalasala ◦ Intermediate (MPC) | Score: 903/1000
+Oct 2022 - June 2026
+June 2020 - March 2022
+TECHNICAL SKILLS
+• Programming & Scripting: Python, Java, JavaScript, HTML, CSS
+• Web Technologies: React.js, Next.js, Tailwind CSS, API Integration
+• Version Control & Tools: Git, GitHub, VS Code
+• Development Skills: Front-end Development, UI/UX Design, Responsive Web Development
+• Soft Skills: Problem-solving, Team Collaboration, Leadership
+ACHIEVEMENTS
+• Winner of the Sudhee Hackathon at CBIT College. Developed an AI-driven system, "AI-Powered Real-
+Time Sign Language Translation from Spoken Language", which converts spoken language into sign lan-
+guage using Vosk and SpaCy, supporting multiple sign languages.
+• Core Team Member - Google Developer Groups (GDG): Contributed to community-driven projects and
+organized developer-focused events
+CERTIFICATIONS
+• Python Programming Certificate - NPTEL
+
+NANDIKONDA SHIVANI REDDY
+Hyderabad, India
+shivanireddynandikonda@gmail.com | +91 7416994961 | LinkedIn | GitHub
+SUMMARY
+• Emerging ML and AI developer with strong skills in Python and SQL.
+• Hands-on experience with pandas, NumPy, scikit-learn for data analysis, feature engineering, and model build-
+ing.
+• Applied ML concepts including classification, regression, clustering, and NLP techniques in real-world projects.
+• Enthusiastic about GenAI, LLMs, and advanced NLP for building intelligent applications.
+• Active community contributor and class representative with proven teamwork and leadership.
+PROJECTS
+• AI-Powered Real-Time Sign Language Translation Feb 2025
+– Built an AI system that converts spoken language into sign language gestures using Python, Vosk (speech
+recognition), and SpaCy (NLP).
+– Applied classification models to detect words and map them to signs, improving accessibility.
+– Designed a clean, intuitive front-end interface for user-friendly interaction.
+• SpaceX Launch Tracker Dec 2024
+– Developed a real-time web application fetching live SpaceX launch data using REST APIs.
+– Displayed mission details dynamically in a responsive interface built with Next.js and Tailwind CSS.
+EDUCATION
+• Guru Nanak Institutions Technical Campus – B.Tech in Computer Science and Engineering (AI & ML Specialization) | CGPA: 8.9
+• Sri Chaitanya Junior Kalasala – Intermediate (MPC) | Score: 903/1000
+Oct 2022 - June 2026
+June 2020 - March 2022
+TECHNICAL SKILLS
+• Programming: Python, SQL, JavaScript
+• ML Libraries: pandas, NumPy, scikit-learn, SpaCy
+• Tools: Git, GitHub, VS Code
+• ML Concepts: Classification, Regression, Clustering, NLP
+ACHIEVEMENTS
+• Winner of Sudhee Hackathon at CBIT: Created an AI system for real-time sign language translation from
+speech.
+• Second Prize – Hackcelerate 2025 (Microsoft IDC, Hyderabad): Developed Synapse AR, AI-powered smart
+glasses with health monitoring, fall detection, and caregiver alerts.
+• Core Team Member - Google Developer Groups (GDG): Organized events and contributed to community-
+driven projects.
+CERTIFICATIONS
+• Python Programming Certificate - NPTEL
+• Machine Learning Foundations - Coursera
+
+
+

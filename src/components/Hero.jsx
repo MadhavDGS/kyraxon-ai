@@ -1,121 +1,205 @@
 import { motion } from 'framer-motion';
-import { FaArrowDown } from 'react-icons/fa';
-import LiquidEther from './LiquidEther';
+import { TypeAnimation } from 'react-type-animation';
 
-const Hero = () => {
-  const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* LiquidEther animated background */}
-      <div className="absolute inset-0 w-full h-full">
-        <LiquidEther
-          colors={['#d4914d', '#f4a261', '#e76f51']}
-          mouseForce={20}
-          cursorSize={100}
-          autoDemo={true}
-          autoSpeed={0.5}
-          autoIntensity={2.2}
-          resolution={0.5}
-          className="w-full h-full"
-          style={{ width: '100%', height: '100%' }}
-        />
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          className="text-center space-y-6 sm:space-y-8"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* Logo */}
-          <motion.div
-            className="flex justify-center mb-6 sm:mb-8"
-            initial={{ scale: 0, rotate: -180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }}
-          >
-            <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48">
-              <img 
-                src="/logo.svg" 
-                alt="Lutecia Labs"
-                className="w-full h-full object-contain drop-shadow-2xl animate-float"
-              />
-            </div>
-          </motion.div>
-
-          {/* Company Name */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-          >
-            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold gradient-text mb-3 sm:mb-4 px-4">
-              LUTECIA LABS
-            </h1>
-            <div className="h-1 w-24 sm:w-32 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full" />
-          </motion.div>
-
-          {/* Tagline */}
-          <motion.p
-            className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 font-light max-w-3xl mx-auto px-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            Innovating the Future with{' '}
-            <span className="gradient-text font-semibold">AI-Powered Solutions</span>
-          </motion.p>
-
-          {/* Description */}
-          <motion.p
-            className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto px-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            Transforming healthcare and education through cutting-edge technology
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center pt-6 sm:pt-8 px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-          >
-            <button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl hover:shadow-primary-500/50 transition-all duration-300 hover:scale-105 group"
-            >
-              Explore Our Projects
-              <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
-            </button>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 glass glass-hover rounded-full font-semibold text-base sm:text-lg group"
-            >
-              Get in Touch
-              <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
-            </button>
-          </motion.div>
-
-          {/* Scroll indicator */}
-          <motion.div
-            className="hidden sm:block absolute bottom-10 left-1/2 transform -translate-x-1/2 cursor-pointer"
-            onClick={scrollToAbout}
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <FaArrowDown className="text-primary-500 text-2xl" />
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
 };
 
-export default Hero;
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  show:   { opacity: 1, y:  0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
+};
+
+export default function Hero() {
+  return (
+    <section
+      style={{
+        minHeight: '100svh',
+        background: '#000',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingTop: 100,
+        paddingBottom: 72,
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Gold ambient glow — top left */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0,
+        width: '55%', height: '55%',
+        background: 'radial-gradient(ellipse at top left, rgba(201,168,76,0.08) 0%, transparent 68%)',
+        pointerEvents: 'none',
+      }} />
+
+      {/* Gold top accent line */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 2,
+        background: 'linear-gradient(90deg, #c9a84c 0%, rgba(201,168,76,0.3) 40%, transparent 70%)',
+      }} />
+
+      <div className="site-container" style={{ width: '100%' }}>
+        <motion.div variants={container} initial="hidden" animate="show">
+
+
+
+          {/* Main headline */}
+          <motion.h1
+            variants={item}
+            className="display"
+            style={{
+              fontSize: 'clamp(2.6rem, 5.8vw, 6rem)',
+              lineHeight: 1.0,
+              letterSpacing: '-0.03em',
+              marginBottom: 32,
+              color: '#fff',
+              maxWidth: '100%',
+            }}
+          >
+            THE AI COMPANY
+            <br />
+            <span className="gold-gradient">BUILT FOR WHAT&apos;S NEXT.</span>
+          </motion.h1>
+
+          {/* Formal description */}
+          <motion.p
+            variants={item}
+            style={{
+              fontSize: 'clamp(0.95rem, 1.6vw, 1.15rem)',
+              color: '#888',
+              lineHeight: 1.8,
+              maxWidth: 560,
+              marginBottom: 20,
+              fontFamily: 'Plus Jakarta Sans, sans-serif',
+              fontWeight: 400,
+            }}
+          >
+            Kyraxon AI LLP designs and deploys scalable technology systems — from AI models 
+            and computer vision pipelines to full-stack web and mobile applications. 
+            We combine deep technical expertise with execution discipline to build 
+            custom software for enterprises and startups.
+          </motion.p>
+
+          {/* Typewriter — formal */}
+          <motion.div
+            variants={item}
+            style={{
+              fontFamily: 'JetBrains Mono, monospace',
+              fontSize: 'clamp(0.75rem, 1.1vw, 0.85rem)',
+              color: '#3a3a3a',
+              marginBottom: 52,
+              minHeight: '1.5em',
+              letterSpacing: '0.04em',
+            }}
+          >
+            <TypeAnimation
+              sequence={[
+                'Specialising in Web, Mobile & Edge AI',
+                2500,
+                'Custom Software & LLM Integration',
+                2500,
+                '10+ National Wins · 2 Patents · Live Products',
+                2500,
+              ]}
+              wrapper="span"
+              speed={65}
+              repeat={Infinity}
+            />
+          </motion.div>
+
+          {/* CTA row */}
+          <motion.div
+            variants={item}
+            style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 72 }}
+          >
+            <button
+              className="btn-primary"
+              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              View Our Work →
+            </button>
+            <button
+              className="btn-outline"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Get in Touch
+            </button>
+          </motion.div>
+
+          {/* Stats row */}
+          <motion.div
+            variants={item}
+            className="hero-stats"
+            style={{
+              borderTop: '1px solid #1a1a1a',
+              paddingTop: 36,
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, auto)',
+              gap: 0,
+              justifyContent: 'start',
+            }}
+          >
+            {[
+              { n: '3',    l: 'Client Deliveries' },
+              { n: '15+',  l: 'Combined Projects' },
+              { n: '10+',  l: 'National Wins'     },
+              { n: '2',    l: 'Patents Filed'     },
+            ].map((s, i) => (
+              <div
+                key={i}
+                style={{
+                  paddingRight: 48,
+                  paddingLeft: i === 0 ? 0 : 48,
+                  borderLeft: i === 0 ? 'none' : '1px solid #1a1a1a',
+                }}
+              >
+                <div style={{
+                  fontFamily: 'Syne, sans-serif',
+                  fontWeight: 800,
+                  fontSize: 'clamp(1.8rem, 2.8vw, 2.8rem)',
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1,
+                  color: 'var(--gold)',
+                  marginBottom: 6,
+                }}>
+                  {s.n}
+                </div>
+                <div style={{
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '0.6rem',
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  color: '#444',
+                }}>
+                  {s.l}
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
+        </motion.div>
+      </div>
+
+      {/* Bottom border */}
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, background: '#1a1a1a' }} />
+
+      {/* Responsive */}
+      <style>{`
+        @media (max-width: 640px) {
+          .hero-stats {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 24px 0 !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-stats > div {
+            padding-right: 24px !important;
+            padding-left: 24px !important;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}

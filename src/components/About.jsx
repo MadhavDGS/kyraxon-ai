@@ -1,141 +1,100 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FaLightbulb, FaRocket, FaUsers } from 'react-icons/fa';
 
-const About = () => {
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show:   { opacity: 1, y:  0, transition: { duration: 0.55, ease: [0.22,1,0.36,1] } },
+};
+
+const stagger = {
+  hidden: {},
+  show:   { transition: { staggerChildren: 0.1 } },
+};
+
+const values = [
+  { n: '01', title: 'The Name',      body: 'Kyra (Vision/Leadership) + Axon (Neural Connectivity). We engineer the central nervous systems of modern enterprises.' },
+  { n: '02', title: 'Innovation',    body: 'We operate at the frontier — computer vision, edge AI, LLMs, and hardware-software co-design.' },
+  { n: '03', title: 'Impact',        body: 'Every product we build addresses a real gap in healthcare, education, or accessibility.' },
+  { n: '04', title: 'Execution',     body: '10+ national wins, 2 patents, and deployed products — not just pitch decks.' },
+];
+
+export default function About() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const values = [
-    {
-      icon: FaLightbulb,
-      title: "Innovation",
-      description: "Pushing boundaries with cutting-edge AI and AR technologies"
-    },
-    {
-      icon: FaRocket,
-      title: "Impact",
-      description: "Creating meaningful solutions for healthcare and education"
-    },
-    {
-      icon: FaUsers,
-      title: "Collaboration",
-      description: "Building together as a passionate student-driven team"
-    }
-  ];
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 50 },
-    show: { opacity: 1, y: 0 }
-  };
+  const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="about" className="section-padding bg-dark-900/50" ref={ref}>
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-6">
-            About Lutecia Labs
-          </h2>
-          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-8" />
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            We are a dynamic student startup of four passionate <span className="text-primary-500 font-semibold">3rd-year CSE-AIML students</span> from 
-            Guru Nanak Institutions Technical Campus, driven by innovation and a vision to transform healthcare and education through technology.
-          </p>
-        </motion.div>
+    <section id="about" className="section" style={{ background: '#000', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+      <div className="site-container">
+        <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
 
-        {/* Mission Statement */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="glass rounded-3xl p-8 md:p-12 mb-16 relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/5 rounded-full blur-3xl" />
-          <div className="relative z-10">
-            <h3 className="text-2xl md:text-3xl font-display font-bold text-white mb-6">
-              Our Mission
-            </h3>
-            <p className="text-lg text-gray-300 leading-relaxed mb-4">
-              At Lutecia Labs, we're on a mission to bridge the gap between cutting-edge technology and real-world challenges. 
-              Our focus lies in developing AI-powered solutions that enhance the quality of life for elderly individuals and 
-              revolutionize the educational experience for students.
-            </p>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Through our flagship products—<span className="text-primary-500 font-semibold">Synapse AR</span> (smart glasses for elderly care) 
-              and <span className="text-primary-500 font-semibold">Sarathi</span> (AI educational assistant)—we're committed to making 
-              technology accessible, intuitive, and impactful.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Core Values */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate={isInView ? "show" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-        >
-          {values.map((value, index) => (
-            <motion.div
-              key={index}
-              variants={item}
-              className="glass glass-hover rounded-2xl p-8 text-center group"
-            >
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-500/10 mb-6 group-hover:bg-primary-500/20 transition-colors duration-300">
-                <value.icon className="text-4xl text-primary-500" />
-              </div>
-              <h4 className="text-2xl font-display font-bold text-white mb-4">
-                {value.title}
-              </h4>
-              <p className="text-gray-400">
-                {value.description}
+          {/* Label + Heading row */}
+          <motion.div variants={fadeUp} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 32, marginBottom: 72 }}>
+            <div>
+              <span className="label" style={{ display: 'block', marginBottom: 20 }}>Who we are</span>
+              <h2 className="display" style={{ fontSize: 'clamp(2.2rem, 5vw, 5rem)', color: '#fff', maxWidth: '18ch' }}>
+                Built by builders.<br />
+                <span className="gold-gradient">Registered. Real.</span>
+              </h2>
+            </div>
+            <div style={{ maxWidth: 440, paddingTop: 16 }}>
+              <p style={{ color: '#777', lineHeight: 1.75, fontSize: '1rem', marginBottom: 20 }}>
+                Kyraxon AI LLP is an enterprise technology company based in Hyderabad, India. Operating under LLPIN ACY-7324.
               </p>
-            </motion.div>
-          ))}
-        </motion.div>
+              <p style={{ color: '#555', lineHeight: 1.75, fontSize: '0.9rem' }}>
+                We design and deploy scalable technology systems — from AI models and custom software to full-stack applications — backed by patents, national wins, and real deployed products.
+              </p>
+            </div>
+          </motion.div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
-        >
-          {[
-            { number: "2", label: "Core Projects" },
-            { number: "4", label: "Team Members" },
-            { number: "5+", label: "Hackathon Wins" },
-            { number: "2025", label: "Founded" }
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-4xl md:text-5xl font-display font-bold gradient-text mb-2">
-                {stat.number}
-              </div>
-              <div className="text-gray-400 text-sm md:text-base">
-                {stat.label}
+          {/* Divider */}
+          <motion.div variants={fadeUp} className="rule" style={{ marginBottom: 72 }} />
+
+          {/* Mission */}
+          <motion.div variants={fadeUp} style={{ marginBottom: 80 }}>
+            <div
+              className="card"
+              style={{
+                padding: '48px',
+                borderLeft: '3px solid var(--gold)',
+                borderRadius: 0,
+                background: 'var(--surface)',
+              }}
+            >
+              <span className="label" style={{ display: 'block', marginBottom: 20 }}>Mission</span>
+              <p style={{ fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', color: '#ccc', lineHeight: 1.65, fontFamily: 'Syne, sans-serif', fontWeight: 500, maxWidth: '60ch' }}>
+                To architect and deploy robust technology solutions — transforming complex requirements into scalable web applications, intelligent systems, and enterprise-grade software.
+              </p>
+              <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {['Web & Mobile', 'Custom Software', 'AI / ML', 'Computer Vision', 'Edge AI', 'IoT', 'MVP Development'].map((t) => (
+                  <span key={t} className="tag">{t}</span>
+                ))}
               </div>
             </div>
-          ))}
+          </motion.div>
+
+          {/* Values grid */}
+          <motion.div
+            variants={stagger}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 1, background: '#1a1a1a' }}
+          >
+            {values.map((v) => (
+              <motion.div
+                key={v.n}
+                variants={fadeUp}
+                className="card"
+                style={{ padding: '36px 32px', borderRadius: 0, border: 'none', background: '#000' }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = '#0a0a0a')}
+                onMouseLeave={(e) => (e.currentTarget.style.background = '#000')}
+              >
+                <span className="label" style={{ display: 'block', marginBottom: 16, color: '#333' }}>{v.n}</span>
+                <h3 className="heading" style={{ fontSize: '1.25rem', color: '#fff', marginBottom: 12 }}>{v.title}</h3>
+                <p style={{ color: '#666', lineHeight: 1.7, fontSize: '0.875rem' }}>{v.body}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
         </motion.div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

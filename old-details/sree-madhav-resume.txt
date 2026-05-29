@@ -1,0 +1,106 @@
+Pelli Sree Madhav
+github.com/MadhavDGS
+linkedin.com/in/pelli-sree-madhav-12815a353/
+Hyderabad, Telangana
+sreemadhav.reply@gmail.com
++91 9392281993
+Profile
+I’m passionate about AI, machine learning, computer vision, and deep learning, with expertise in both software development and embedded
+systems. I specialize in building AI-powered solutions including RAG systems, LLM integrations, computer vision applications using YOLO and
+OpenCV, and accessibility tools with eye tracking and sign language translation. Proficient in Python, C++, and Java, I develop comprehensive
+systems ranging from intelligent document processing and vector databases to IoT devices using Arduino and ESP32. My experience spans
+implementing research papers, deep learning model training, computer vision algorithms, prompt engineering, local LLM deployment, on-device
+training with Google Colab, API integrations, and full-stack development with frameworks like FastAPI, Flask, and React Native. I consistently lead
+teams in hackathons, managing project direction while handling core development, known for delivering innovative, scalable solutions under
+pressure with focus on real-world impact and accessibility.
+Education
+Guru Nanak Institutions Technical Campus Bachelor of Technology in Computer Science and Engineering | GPA: 8.4 Sep 2026 (Expected)
+Hyderabad, India
+Projects
+LLM-Powered Query-Retrieval System Jul 2025 – Aug 2025
+FastAPI, Python, LLMs, FAISS, Vector Embeddings, REST API
+– Developed intelligent document query system using FastAPI and vector embeddings with semantic search via FAISS for insurance/legal
+domains.
+– Built RESTful APIs with Bearer token authentication, achieving sub-30s response times and integrated multiple LLM frameworks (OpenAI,
+Gemini).
+Sarathi – AI Educational Assistant with Eye Tracking Jun 2025 – Present
+Flask, MediaPipe, OpenCV, Google Cloud APIs, WebSocket, AI/ML
+– Created comprehensive educational platform with computer vision-based eye tracking navigation using MediaPipe and OpenCV for
+motor-impaired users.
+– Integrated multi-language sign language translation (ASL, ISL) with real-time speech processing and deployed on Render with Docker
+containerization.
+Synapse AR – AI-Powered Assistive Glasses Apr 2025 – Present
+Arduino, Python, HTML/CSS, Computer Vision, AI, Sensors
+– Designed smart AR glasses with health sensors (pulse, SpO2, GPS) and computer vision capabilities for elderly assistance.
+– Developed real-time dashboard with anomaly detection algorithms and presented at Microsoft IDC for Hackercelate Hackathon.
+Real-Time Sign Language Generator Mar 2025 – Present
+Python, Flask, Vosk, JavaScript, NLP, Computer Vision
+– Engineered real-time speech-to-sign language converter using Vosk and NLP, supporting multiple regional languages (ASL, ISL, Hindi,
+Telugu, Gujarati).
+While(1)CareAI – AI-Powered Healthcare Companion Apr 2025 – Present
+Python, Machine Learning, Computer Vision, Dual Interface System
+– Developed healthcare AI assistant with computer vision-based image analysis, heart monitoring, and disease risk prediction using deep
+learning models.
+Experience
+Software Development Intern – Bluestock Fintech Remote Internship
+– Built and maintained REST APIs using Django 5.0.6 and Django REST Framework 3.15.1.
+– Tested endpoints using Postman, and managed code via Git & GitHub for version control.
+– Designed and developed responsive frontend using HTML, CSS, and JavaScript with Bootstrap 5.
+– Worked with PostgreSQL for backend database integration.
+– Collaborated in a team using VS Code and followed industry practices during deployment.
+AI & Cybersecurity Industrial Training – AIMERS Artificial Intelligence Medical and Engineering Researchers Society (AIMERS)
+– Completed training in AI fundamentals, Machine Learning, Deep Learning, Ethical Hacking, and Cybersecurity.
+– Worked on live projects and hands-on workshops guided by industry professionals.
+– Enhanced technical skills with real-world tools and techniques in AI and cybersecurity domains.
+– Maintained over 85% attendance and completed all assigned tasks on time.
+May 2025 – Jun 2025
+Apr 2025 – Jun 2025
+Technical Skills
+Languages: Python, C++, C, Java, JavaScript, HTML/CSS
+AI/ML & Deep Learning: Machine Learning, Deep Learning, Computer Vision, Neural Networks, CNNs, LLMs (Gemini APIs, OpenAI, Ollama),
+Model Training (Ultralytics, Google Vision API, Google Vertex AI), YOLO, Roboflow, Research Paper Implementation
+Computer Vision & Image Processing: OpenCV, MediaPipe, Eye Tracking, YOLO Object Detection, Image Processing, Real-time Video Analysis,
+Visual Recognition Systems
+Frameworks & APIs: React Native, Expo Go, Botpress, Streamlit, FastAPI, Flask, Django, REST APIs, WebSocket
+Vector Databases & Search: FAISS, Pinecone, Semantic Search, RAG Systems, Embeddings, Document Processing
+Embedded Systems & IoT: Arduino, ESP32, Microcontrollers, IoT, Sensor Integration, Real-time Systems
+Cloud & Deployment: Google Cloud Run, Render, Docker, Cloud Deployment, Serverless Functions
+Databases: PostgreSQL, Supabase, Render DB, Firebase, Vector Databases
+Development Tools: Git, Google Colab, Hugging Face, VS Code, GitHub, Postman, Data Structures & Algorithms
+AI-Assisted Development: GitHub Copilot, AI IDE Tools, Efficient Code Generation, Modern Development Workflows
+Certifications & Achievements
+1st Place – Vyoma National Hackathon [View Certificate] Jul 2025
+Certificate of Appreciation for securing first place at BV Raju Institute of Technology’s national hackathon competition.
+2nd Place – Hackcelerate 2025 (Finale at Microsoft IDC) [View Certificate] Developed a real-world AI solution in GitHub-powered national hackathon; finale hosted at Microsoft India Development Center, Hyderabad.
+Best Paper Award – ETICT 2K25 Conference Honored for presenting an impactful research paper at the National Conference on Emerging Trends in ICT, Sethu Institute of Technology.
+Champion – Tech-A-Thon 1.0 [View Certificate] Jun 2025
+May 2025
+Apr 2025
+Certificate of Appreciation for securing winner position at Vasavi College of Engineering’s coding and innovation hackathon.
+Winner – CBIT SUDHEE Hackathon [View Certificate] Mar 2025
+Certificate of Merit for first place at Chaitanya Bharathi Institute of Technology’s flagship hackathon.
+Runner-up – Robo-Sumo & Robo-Thrust [View Certificates] Mar 2025
+Certificate of Appreciation for 2nd place in both categories at Vasavi Tech Fest 2025 Robotics Challenge.
+1st Place – Ideathon 2K25 [View Certificate] Feb 2025
+Certificate of Appreciation for topping among 100+ teams at CVR College of Engineering’s national innovation challenge.
+Certified – CNNs and NLP with Python (AIMER Society) Dec 2024
+Specialized in Deep Learning and Natural Language Processing via course conducted by the Artificial Intelligence Medical and Engineering
+Researchers Society.
+NPTEL Certified – Joy of Computing using Python [View Certificate] Apr 2024
+Completed an 8-week programming course with distinction through the National Programme on Technology Enhanced Learning.
+Publications & Talks
+"An Efficient Heart Disease Prediction Model using Machine Learning" – Best Paper Award at ETICT 2K25
+Presented at the National Conference on Emerging Trends in Information and Communication Technologies, Sethu Institute of Technology,
+4th April 2025.
+Patents & Applications
+"AGRIBOT-Crop Monitoring and Fertilizer Dispenser" – Patent Application No. 202541068269 Jul 2025
+Intelligent autonomous dual-kit system for smart agriculture featuring real-time environmental monitoring, AI-based crop health analysis, and
+automated fertilizer dispensing using IoT, embedded systems, and machine learning for precision farming.
+"AI-Powered Real-Time Sign Language Generation System" – Patent Application No. 202541069008 Jul 2025
+Comprehensive system featuring speech recognition, natural language processing, and visual rendering for real-time translation of spoken
+language into sign language with multi-language support, emotional awareness, and accessibility features for deaf and hard-of-hearing
+individuals.
+Leadership & Volunteering
+Served as team leader in all participated hackathons, effectively managing diverse teams across software and embedded domains.
+Mentored juniors on IoT and robotics-based projects during various inter-college tech fests, guiding them through Arduino and sensor
+integration.

@@ -1,0 +1,46 @@
+Poonam Mahunta
++91 70329 40854 | poonammahunta.reply@gmail.com | LinkedIn | GitHub | Hyderabad
+Education
+Guru Nanak Institutions Technical Campus B.Tech in Computer Science and Engineering - Artificial Intelligence and Machine Learning Oct 2022 – Present
+GPA: 8.89
+Narayana Junior College May 2022
+Higher Secondary School Certificate Percentage: 95.6
+Narayana Concept School May 2020
+Secondary School Certificate GPA: 10
+Skills
+Programming Languages: Python, Java, C
+Technical: Machine Learning, Ultralytics, Google Gemini APIs, Google Cloud, YOLO, Flask
+Tools: TensorFlow, scikit-learn, Google Colab
+Soft Skills: Problem Solving, Analytical Thinking, Attention to Detail, Team Collaboration
+Projects & Experience
+Malware Detection Using Machine Learning Nov 2024 - Jan 2025
+Individual Project
+• Designed and implemented a malware detection system using feedforward neural network in Google Colab
+• Trained model on synthetic dataset with key features including file size, API calls, and entropy
+• Achieved high accuracy in malware classification with TensorFlow/Keras implementation
+• Optimized for scalability and security with potential for real-world dataset integration
+AI & Cybersecurity Industrial Training Apr 2025 - Jun 2025
+Artificial Intelligence Medical and Engineering Researchers Society (AIMERS)
+• Completed comprehensive training in AI fundamentals, ML, DL, Ethical Hacking, and cybersecurity
+• Gained hands-on experience through live projects and workshops with industry experts
+• Enhanced technical skills with real-world AI and cybersecurity tools
+• Maintained 85%+ attendance and completed all tasks within deadlines
+Real-Time Sign Language Generation System Jul 2025
+Project
+• The Real-Time Sign Language Generation System is an AI-driven solution that bridges communication gaps for the
+deaf and hard-of-hearing by converting spoken language to sign language in real time
+• It utilizes Python, Flask, and WebSocket for robust backend processing, paired with HTML5, CSS3, and JavaScript
+for a dynamic, cross-platform frontend
+• Powered by Vosk speech recognition and SpaCy NLP with custom grammar rules, it supports accurate translations
+across ASL, ISL, Hindi, Telugu, and Gujarati
+• Enhanced with audio/text processors for noise reduction and context analysis, it ensures scalability and
+accessibility
+Certifications
+Joy of Computing using Python NPTEL
+Certificate of Merit - CBIT SUDHEE HACKATHON 2025 (First Place) Chaitanya Bharathi Institute Of Technology
+Best Paper Award - ETICT 2K25 National Conference on Emerging Trends in Information and Communication Technologies
+2nd Place - Hackerlate 2025 — Powered by Github — Finale @ Microsoft IDC Muffakham Jah College of Engineering and Technology
+Apr 2024
+Mar 2025
+Apr 2025
+May 2025

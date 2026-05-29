@@ -1,184 +1,248 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
-const Team = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const team = [
-    {
-      name: "Pelli Sree Madhav",
-      role: "CEO & CTO",
-      title: "Chief Executive Officer & Chief Technology Officer",
-      expertise: "AI/ML, Computer Vision, Embedded Systems (ESP32/Arduino), LLM Integration",
-      description: "Leading technical architecture and innovation with expertise in hardware-software integration, YOLO, OpenCV, and FastAPI development",
-      gradient: "from-blue-500 to-cyan-500",
-      linkedin: "https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/",
-      email: "sreemadhav.reply@gmail.com",
-      image: "https://media.licdn.com/dms/image/v2/D4D03AQEE3ANk3AqfJA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1726166252124?e=1762992000&v=beta&t=IwndV7LyqRQC2o3A8H-_TT-xWuajKMn6m0Rt9zOj3Lk"
-    },
-    {
-      name: "Nandikonda Shivani Reddy",
-      role: "CPO & CIO",
-      title: "Chief Product Officer & Chief Innovation Officer",
-      expertise: "Front-end Development (React.js, Next.js), UI/UX Design, API Integration",
-      description: "Crafting user-centered products with responsive design and exceptional user experiences using modern web technologies",
-      gradient: "from-primary-500 to-yellow-500",
-      linkedin: "https://www.linkedin.com/in/nandikonda-shivani-reddy/",
-      email: "shivanireddynandikonda@gmail.com",
-      image: "https://media.licdn.com/dms/image/v2/D5635AQFqt24c8ILvyA/profile-framedphoto-shrink_800_800/B56Zcgpz_MHEAg-/0/1748599521600?e=1761994800&v=beta&t=m6OzW2S-pGtiwbSvOuhScawABCDR5mXH0BZj6JhN6_w"
-    },
-    {
-      name: "Puli Shravya",
-      role: "COO & CFO",
-      title: "Chief Operating Officer & Chief Financial Officer",
-      expertise: "Business Operations, Financial Planning, UI/UX Design, React.js Development",
-      description: "Managing business operations and financial strategy while contributing to front-end development and design",
-      gradient: "from-purple-500 to-pink-500",
-      linkedin: "https://www.linkedin.com/in/shravya-puli/",
-      email: "shravyapuli4@gmail.com",
-      image: "https://media.licdn.com/dms/image/v2/D5622AQHw_XGxJ1OcSA/feedshare-shrink_2048_1536/B56Zku9VT4I0A0-/0/1757429480204?e=1762992000&v=beta&t=ECp9WZ3OptRQSP8_AlZRTHsmaBGYzjKxjl0dTlJ8olw"
-    },
-    {
-      name: "Poonam Mahunta",
-      role: "CMO & CSO",
-      title: "Chief Marketing & Chief Security Officer",
-      expertise: "Machine Learning, Cybersecurity, Marketing Strategy, YOLO & Google Gemini APIs",
-      description: "Driving marketing initiatives and security implementations with deep ML expertise and technical documentation",
-      gradient: "from-green-500 to-emerald-500",
-      linkedin: "https://www.linkedin.com/in/poonam-mahunta-539735373/",
-      email: "poonammahunta450@gmail.com",
-      image: "https://media.licdn.com/dms/image/v2/D4E03AQFBq2uIcHTdaw/profile-displayphoto-scale_400_400/B4EZgOMimZGcAg-/0/1752584828219?e=1762992000&v=beta&t=g0ntSFsjrVfHYAjMWgqMDxa_QcT8CkjLnF6bOTJsKHc"
-    }
-  ];
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15
-      }
-    }
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 50 },
-    show: { opacity: 1, y: 0 }
-  };
-
-  return (
-    <section id="team" className="section-padding bg-dark-900/50 relative overflow-hidden" ref={ref}>
-      <div className="absolute top-1/4 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-primary-500/5 rounded-full blur-3xl" />
-      
-      <div className="container-custom relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-4 sm:mb-6">
-            Our Team
-          </h2>
-          <div className="h-1 w-20 sm:w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-6 sm:mb-8" />
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
-            A passionate team of <span className="text-primary-500 font-semibold">CSE-AIML students</span> united by innovation
-          </p>
-        </motion.div>
-
-        {/* Team Grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate={isInView ? "show" : "hidden"}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16"
-        >
-          {team.map((member, index) => (
-            <motion.div
-              key={index}
-              variants={item}
-              className="glass rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 hover:border-primary-500/30 transition-all duration-300 group shadow-xl hover:shadow-2xl hover:shadow-primary-500/10"
-            >
-              <div className="p-6 sm:p-8">
-                <div className={`h-1.5 sm:h-2 bg-gradient-to-r ${member.gradient} rounded-t-3xl -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6`} />
-                
-                {/* Avatar */}
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-6">
-                  <div className={`w-24 h-24 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden flex-shrink-0 transition-transform duration-300 ring-4 ring-transparent group-hover:ring-primary-500/50 shadow-xl group-hover:scale-110`}>
-                    <img 
-                      src={member.image} 
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="flex-1 text-center sm:text-left">
-                    <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-1 sm:mb-2">
-                      {member.name}
-                    </h3>
-                    <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${member.gradient} bg-clip-text text-transparent mb-2`}>
-                      {member.role}
-                    </p>
-                    <p className="text-xs sm:text-sm text-gray-400">
-                      {member.title}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-sm sm:text-base text-gray-300 mb-4 leading-relaxed text-center sm:text-left">
-                  {member.description}
-                </p>
-
-                {/* Expertise */}
-                <div className="glass rounded-xl p-3 sm:p-4 mb-6 border border-white/5">
-                  <p className="text-xs sm:text-sm text-gray-400 mb-2 font-semibold">Expertise:</p>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                    {member.expertise}
-                  </p>
-                </div>
-
-                {/* Social Links */}
-                <div className="flex gap-3">
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
-                  >
-                    <FaLinkedin className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
-                    <span className="text-xs sm:text-sm text-gray-300 font-medium">LinkedIn</span>
-                  </a>
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="flex-1 glass glass-hover rounded-lg py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 group/btn border border-white/5"
-                  >
-                    <FaEnvelope className="text-primary-500 group-hover/btn:scale-110 transition-transform text-base sm:text-lg" />
-                    <span className="text-xs sm:text-sm text-gray-300 font-medium">Email</span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Team Note */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="glass rounded-xl sm:rounded-2xl p-6 sm:p-8 text-center border border-white/5 shadow-xl"
-        >
-          <p className="text-gray-300 text-sm sm:text-base leading-relaxed italic">
-            <span className="text-primary-500 font-semibold">Note:</span> Our team roles are flexible and evolve as we grow. 
-            We believe in collaborative leadership where everyone contributes across multiple areas to drive our shared vision forward.
-          </p>
-        </motion.div>
-      </div>
-    </section>
-  );
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show:   { opacity: 1, y:  0, transition: { duration: 0.55, ease: [0.22,1,0.36,1] } },
 };
 
-export default Team;
+const stagger = {
+  hidden: {},
+  show:   { transition: { staggerChildren: 0.08 } },
+};
+
+const team = [
+  {
+    index: '01',
+    name: 'Pelli Sree Madhav',
+    role: 'CEO & CTO',
+    stack: 'YOLOv9 · PyTorch · FastAPI · Docker · GCP · ESP32',
+    highlights: ['Chief Executive Officer & Founder', 'Lead Architect of Ekthaa Product Suite', '2nd Place Microsoft Hackcelerate (500+ teams)', '1st Place BVRIT Vyoma (230+ teams)'],
+    linkedin: 'https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/',
+    github:   'https://github.com/MadhavDGS',
+    email:    'sreemadhavpelli@gmail.com',
+    image: '/madhav.jpeg',
+  },
+  {
+    index: '02',
+    name: 'Nandikonda Shivani Reddy',
+    role: 'CPO & CIO',
+    stack: 'LLMs · RAG · Gemini API · spaCy · Flask · FastAPI',
+    highlights: ['Patent: AI Sign Language (No. 202541069008)', 'Best Paper Award ETICT 2K25', 'AI Developer Intern @ RealPage', 'GDG Core Team Member'],
+    linkedin: 'https://www.linkedin.com/in/nandikonda-shivani-reddy/',
+    github:   'https://github.com/Nandikonda-Shivani-Reddy',
+    email:    'shivanireddynandikonda@gmail.com',
+    image: '/shivani.jpeg',
+  },
+  {
+    index: '03',
+    name: 'Poonam Mahunta',
+    role: 'CMO & CSO',
+    stack: 'YOLO · Flask · Google Cloud · MediaPipe · OpenCV · Python',
+    highlights: ['1st Place Vyoma National Hackathon', '2nd Place Hackcelerate @ Microsoft IDC', 'Patent: Sign Language (No. 202541069008)', '1st Place CBIT SUDHEE'],
+    linkedin: 'https://www.linkedin.com/in/poonam-mahunta-539735373/',
+    github:   'https://github.com/mahuntapoonam',
+    email:    'poonammahunta.reply@gmail.com',
+    image: '/poonam.jpg',
+  },
+  {
+    index: '04',
+    name: 'Puli Shravya',
+    role: 'COO & CFO',
+    stack: 'React.js · Next.js · UI/UX · Flask · Python · spaCy',
+    highlights: ['1st Place CBIT SUDHEE Hackathon', '2nd Place MJCET Hackathon', 'AI Nutritionist System', 'Sign Language Translator'],
+    linkedin: 'https://www.linkedin.com/in/shravya-puli/',
+    github:   null,
+    email:    'shravyapuli4@gmail.com',
+    image: '/shravya.jpeg',
+  },
+  {
+    index: '05',
+    name: 'Dr. M Gokilavani',
+    role: 'Chief Strategy Officer',
+    stack: 'Business Strategy · AI Research · Operations',
+    highlights: ['Designated Founding Partner', 'Business Strategy Lead', 'AI Research', 'Operations'],
+    linkedin: null,
+    github:   null,
+    email:    null,
+    image:    null,
+  },
+];
+
+export default function Team() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+
+  return (
+    <section id="team" className="section" style={{ background: '#000', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+      <div className="site-container">
+        <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+
+          {/* Header */}
+          <motion.div variants={fadeUp} style={{ marginBottom: 64 }}>
+            <span className="label" style={{ display: 'block', marginBottom: 16 }}>The founders</span>
+            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: '#fff', marginBottom: 20 }}>
+              Five designated<br />
+              <span className="gold-gradient">partners.</span>
+            </h2>
+            <p style={{ color: '#555', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 480 }}>
+            A multidisciplinary team of AI engineers, product builders, and strategists. Registered LLP — LLPIN ACY-7324.
+          </p>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="rule" style={{ marginBottom: 0 }} />
+
+          {/* Team rows */}
+          <motion.div variants={stagger}>
+            {team.map((m) => (
+              <motion.div
+                key={m.index}
+                variants={fadeUp}
+                className="team-row"
+                style={{
+                  borderBottom: '1px solid #111',
+                  transition: 'background 0.2s, padding-left 0.2s',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.paddingLeft = '12px'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0'; }}
+              >
+                {/* Index */}
+                <span className="label" style={{ color: '#2a2a2a', paddingTop: 6 }}>{m.index}</span>
+
+                {/* Avatar */}
+                <div style={{ flexShrink: 0 }}>
+                  {m.image ? (
+                    <img
+                      src={m.image}
+                      alt={m.name}
+                      style={{
+                        width: 52, height: 52,
+                        borderRadius: 2,
+                        objectFit: 'cover',
+                        border: '1px solid #1a1a1a',
+                        filter: 'grayscale(100%)',
+                        transition: 'filter 0.3s ease',
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.filter = 'grayscale(0%)'}
+                      onMouseLeave={(e) => e.currentTarget.style.filter = 'grayscale(100%)'}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        const el = document.createElement('div');
+                        el.innerText = m.name[0];
+                        el.style.cssText = 'width:52px;height:52px;background:#111;border:1px solid #222;display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.2rem;color:#c9a84c;border-radius:2px;';
+                        e.target.parentNode.appendChild(el);
+                      }}
+                    />
+                  ) : (
+                    <div style={{
+                      width: 52, height: 52,
+                      background: '#111',
+                      border: '1px solid #222',
+                      borderRadius: 2,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontFamily: 'Syne',
+                      fontSize: '1.2rem',
+                      color: 'var(--gold)',
+                    }}>
+                      {m.name[0]}
+                    </div>
+                  )}
+                </div>
+
+                {/* Name + role + stack */}
+                <div>
+                  <h3 className="heading" style={{ fontSize: '1.1rem', color: '#fff', marginBottom: 4 }}>{m.name}</h3>
+                  <p className="label" style={{ color: 'var(--gold)', marginBottom: 12 }}>{m.role}</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#444', lineHeight: 1.6 }}>{m.stack}</p>
+                </div>
+
+                {/* Highlights + links */}
+                <div>
+                  <ul style={{ listStyle: 'none', margin: 0, padding: 0, marginBottom: 16 }}>
+                    {m.highlights.map((h, i) => (
+                      <li
+                        key={i}
+                        style={{
+                          color: '#555',
+                          fontSize: '0.78rem',
+                          paddingLeft: 12,
+                          borderLeft: '1px solid #222',
+                          marginBottom: 6,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ display: 'flex', gap: 12 }}>
+                    {m.linkedin && (
+                      <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="label"
+                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                      >
+                        LinkedIn ↗
+                      </a>
+                    )}
+                    {m.github && (
+                      <a href={m.github} target="_blank" rel="noopener noreferrer" className="label"
+                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                    {m.email && (
+                      <a href={`mailto:${m.email}`} className="label"
+                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                      >
+                        Email ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+        </motion.div>
+      </div>
+
+      <style>{`
+        .team-row {
+          display: grid;
+          grid-template-columns: 48px auto 1fr 1fr;
+          gap: 0 40px;
+          align-items: start;
+          padding: 36px 0;
+        }
+        @media (max-width: 900px) {
+          .team-row {
+            grid-template-columns: 48px 1fr;
+            gap: 24px 24px;
+            padding: 32px 0;
+          }
+          .team-row > div:nth-child(3),
+          .team-row > div:nth-child(4) {
+            grid-column: 2 / 3;
+          }
+        }
+        @media (max-width: 600px) {
+          .team-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 40px 0;
+          }
+          .team-row > span {
+            display: none; /* Hide index number on very small screens to save space */
+          }
+        }
+      `}</style>
+    </section>
+  );
+}

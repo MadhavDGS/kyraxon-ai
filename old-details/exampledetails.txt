@@ -1,0 +1,87 @@
+Company: Kuebiko
+
+Core Mission: To develop human-centered assistive technology that empowers individuals by bridging the gap between their needs and the digital world. Kuebiko is dedicated to creating intuitive, reliable, and accessible solutions that enhance independence, foster connection, and unlock human potential.
+
+Project 1: Synapse AR
+
+Objective: To enhance the daily lives, safety, and independence of elderly individuals and people living with dementia through intelligent, augmented reality-powered assistance.
+
+Target Audience:
+
+Elderly individuals seeking to maintain independence.
+
+People diagnosed with early to mid-stage dementia or other cognitive impairments.
+
+Family members and caregivers looking for reliable support tools.
+
+Core Features:
+
+Cognitive Reminders: Timely, context-aware alerts for medication, appointments, meals, and important daily tasks.
+
+Assistance Platform: Step-by-step guidance for everyday activities (e.g., making tea, using an appliance) delivered through AR overlays.
+
+Memory Association: Using AR to link digital notes, photos, or video messages to physical objects in the home to aid memory recall.
+
+Safety Alerts: Potential integration with home sensors to provide alerts for situations like a stove being left on or doors being left open.
+
+Core Philosophy: Synapse AR acts as a gentle and reliable "digital companion" or an external cognitive support system. It doesn't replace human care but augments it, reducing cognitive load on the user and providing peace of mind for their loved ones.
+
+Project 2: Sarathi
+
+Objective: To create a comprehensive, all-in-one digital accessibility suite that provides users with diverse physical needs the tools to navigate and interact with the digital world seamlessly.
+
+Target Audience:
+
+Individuals with mobility impairments (e.g., paralysis, ALS, cerebral palsy).
+
+Users with visual challenges who require specific interface adjustments.
+
+Anyone needing alternative methods for computer and device interaction.
+
+Core Features:
+
+Eye-Based Navigation: A core system allowing users to control a cursor, click, scroll, and type using only their eye movements.
+
+Adaptive Keyboard: A specialized on-screen keyboard designed for use with eye-tracking or other accessibility inputs, likely featuring predictive text and customizable layouts.
+
+Contrast & Color Modes: A suite of adjustable high-contrast and custom color modes to enhance readability and reduce visual strain for users with specific visual needs.
+
+Content Generation Assistance: An integrated platform feature that helps users create content (e.g., emails, documents), reducing the effort required for typing and composition.
+
+Core Philosophy: Sarathi serves as a "digital charioteer" (the meaning of its name), empowering users by giving them full control of their digital chariot. It is an all-in-one platform designed to remove barriers and ensure that technology is a tool for freedom, not a source of frustration.
+
+Kuebiko's Unified Vision
+
+While Synapse AR focuses on cognitive accessibility and Sarathi focuses on physical and sensory accessibility, both are united under Kuebiko's vision. They are two sides of the same coin: using intelligent, thoughtfully designed technology to ensure that every individual, regardless of age or ability, can live with greater dignity, independence, and connection
+
+Here are the details for your company, Kuebiko, based on the logo you selected.
+
+Logo Meaning
+
+This logo is a sophisticated and abstract mark designed to represent your company's core principles: guidance, connection, and clarity.
+
+The Intersecting Arcs: These overlapping, leaf-like shapes symbolize the connection and partnership between your company and its users. They represent the neural pathways of your "Synapse AR" project and the way your technology connects people with the assistance they need.
+
+The Central Shape: The golden oval at the center is an abstract eye, directly alluding to the eye-based navigation and accessibility features of your "Sarathi" project. It also represents a core point of knowledge and support.
+
+The Overall Form: The combined shape has a dynamic, upward movement, suggesting innovation, progress, and looking towards the future in assistive technology.
+
+Company Slogans
+
+Here are a few options that capture your brand's essence:
+
+Clarity in Connection. (Modern and poetic)
+
+Empowering Your Potential. (Benefit-focused and aspirational)
+
+Guiding Tomorrow's Accessibility. (Mission-driven and forward-looking)
+
+Vision. Connection. Support. (Simple, powerful, and memorable)
+
+Company Narrative
+
+In a world that moves faster every day, technology can sometimes feel like a barrier rather than a bridge, especially for those facing cognitive challenges or accessibility hurdles. We saw the digital divide leaving people behind and knew that technology could do more—it could be more human, more intuitive, and more supportive.
+
+Kuebiko was founded on a simple principle: to create technology that empowers, not overwhelms. We design tools that act as a seamless extension of our users' intentions. Whether it's a gentle reminder that helps bridge a memory through Synapse AR or a new way to navigate the digital world with just a glance through Sarathi, our work is focused on restoring independence and fostering connection.
+
+Our logo represents this mission perfectly: the supportive connection we forge, the clear vision we provide, and the constant guidance we offer. Kuebiko isn't just creating apps; we are building pathways to a more accessible and understanding future for all.

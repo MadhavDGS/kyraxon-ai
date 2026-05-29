@@ -1,0 +1,143 @@
+Sarathi Sahayak+ 🎓
+
+AI-Powered Educational Assistant with Eye Tracking and Sign Language Support
+
+A comprehensive educational platform that combines AI-powered content generation, eye tracking navigation, and sign language translation to make learning accessible for everyone.
+
+🌟 Features
+
+🤖 AI-Powered Content Generation
+
+Unified AI: Generate lesson content, worksheets, and mind maps
+Multi-language Support: Content in English, Hindi, Telugu, and more
+DIKSHA Integration: Download and process DIKSHA educational content
+Free Educational APIs: Integration with Wikipedia, NASA, Open Library
+👁️ Eye Tracking Navigation
+
+Hands-free Control: Navigate using eye movements
+WebSocket Integration: Real-time eye tracking data processing
+MediaPipe Technology: Advanced face and eye detection
+Accessibility Features: Designed for users with motor disabilities
+🤟 Sign Language Translation
+
+Real-time Translation: Convert speech to sign language
+Multi-language Support: ASL, ISL, and regional sign languages
+Voice Recognition: Advanced speech-to-text processing
+Visual Display: Images and videos for sign representation
+📚 Educational Tools
+
+Lesson Planning: AI-generated lesson plans
+Worksheet Creation: Automatic worksheet generation
+Quiz Generation: Interactive quizzes from content
+PDF Export: Download materials as formatted PDFs
+🔧 Teacher Tools
+
+Analytics Dashboard: Track usage and performance
+Feedback System: Student feedback collection
+Social Features: Share and collaborate with other teachers
+NEP 2020 Compliance: Content aligned with educational policies
+🚀 Quick Start
+
+Local Development
+
+Clone the repository:
+
+git clone https://github.com/MadhavDGS/Sarathi-sahayak.git
+cd Sarathi-sahayak
+Install dependencies:
+
+pip install -r requirements.txt
+Set up environment variables:
+
+cp .env.production .env
+# Edit .env with your API keys
+Run the application:
+
+./start.sh
+Access the app:
+
+Main App: http://localhost:5000
+Eye Tracking: ws://localhost:8765
+Deploy on Render
+
+Connect your GitHub repository to Render
+Use the included render.yaml for automatic setup
+Set environment variables in Render dashboard
+Deploy both services: Web + Worker
+📋 Requirements
+
+Python 3.11+
+Camera access (for eye tracking)
+Microphone access (for speech recognition)
+Google Cloud API keys
+Modern web browser
+🛠️ Technology Stack
+
+Backend: Flask, Python
+AI: Google Gemini, MediaPipe
+WebSocket: Real-time communication
+Eye Tracking: OpenCV, MediaPipe
+Speech: Google Speech-to-Text, Text-to-Speech
+Deployment: Render, Docker-ready
+📁 Project Structure
+
+Sarathi-sahayak/
+├── sahayak_plus/
+│   ├── app.py                 # Main Flask application
+│   ├── eye_tracking_server.py # WebSocket eye tracking server
+│   ├── utils/                 # Utility modules
+│   ├── templates/             # HTML templates
+│   └── static/                # CSS, JS, assets
+├── requirements.txt           # Python dependencies
+├── render.yaml               # Render deployment config
+├── Procfile                  # Process definitions
+├── start.sh                  # Local development script
+└── DEPLOYMENT_GUIDE.md       # Detailed deployment guide
+🔑 Environment Variables
+
+# Google APIs
+GOOGLE_API_KEY=your-google-api-key
+GOOGLE_APPLICATION_CREDENTIALS=path-to-service-account.json
+
+# Eye Tracking
+EYE_TRACKING_HOST=0.0.0.0
+EYE_TRACKING_PORT=8765
+
+# Flask
+SECRET_KEY=your-secret-key
+FLASK_ENV=production
+
+# Render (auto-set)
+RENDER=true
+🎯 Use Cases
+
+Special Education: Eye tracking for motor-impaired students
+Inclusive Learning: Sign language support for deaf/hard-of-hearing
+Teacher Assistance: AI-powered content generation
+Multi-language Education: Regional language support
+Remote Learning: Accessible online education
+🤝 Contributing
+
+Fork the repository
+Create a feature branch
+Make your changes
+Add tests if applicable
+Submit a pull request
+📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+🆘 Support
+
+Documentation: Check the Deployment Guide
+Issues: Open a GitHub issue
+Email: [Your contact email]
+🙏 Acknowledgments
+
+Google Cloud: For AI and speech services
+MediaPipe: For eye tracking technology
+DIKSHA: For educational content integration
+Render: For hosting and deployment
+Made with ❤️ for accessible education
+
+🌐 Live Demo: [Your Render URL when deployed] 📚 Documentation: [Link to detailed docs] 🎥 Demo Video: [Link to demo video]

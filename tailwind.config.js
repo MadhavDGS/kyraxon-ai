@@ -7,49 +7,48 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#fdf8f3',
-          100: '#faeee0',
-          200: '#f4d9bb',
-          300: '#eec196',
-          400: '#e8a871',
-          500: '#d4914d', // Gold from logo
-          600: '#b97a3e',
-          700: '#9e632f',
-          800: '#834c20',
-          900: '#683511',
+        gold: {
+          50:  '#fefce8',
+          100: '#fdf5c3',
+          200: '#fbe98a',
+          300: '#f8d84a',
+          400: '#f5c518',
+          500: '#c9a84c', // primary gold
+          600: '#a8862a',
+          700: '#8a6a18',
+          800: '#6e5214',
+          900: '#543e10',
         },
-        dark: {
-          50: '#e8eaed',
-          100: '#c1c6cd',
-          200: '#9aa1ad',
-          300: '#737c8d',
-          400: '#4c576d',
-          500: '#1a2332', // Navy from logo
-          600: '#151c29',
-          700: '#101520',
-          800: '#0b0e17',
-          900: '#06070e',
-        }
+        black: '#000000',
+        surface: '#0a0a0a',
+        surface2: '#111111',
+        surface3: '#1a1a1a',
+        border: '#222222',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Poppins', 'sans-serif'],
+        display: ['Syne', 'sans-serif'],
+        body: ['Plus Jakarta Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
+        'fade-up': 'fadeUp 0.6s ease forwards',
+        'fade-in': 'fadeIn 0.5s ease forwards',
+        'line-grow': 'lineGrow 0.8s ease forwards',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
+        fadeUp: {
+          from: { opacity: '0', transform: 'translateY(24px)' },
+          to:   { opacity: '1', transform: 'translateY(0)' },
         },
-        glow: {
-          'from': { boxShadow: '0 0 20px rgba(212, 145, 77, 0.5)' },
-          'to': { boxShadow: '0 0 30px rgba(212, 145, 77, 0.8)' },
-        }
-      }
+        fadeIn: {
+          from: { opacity: '0' },
+          to:   { opacity: '1' },
+        },
+        lineGrow: {
+          from: { transform: 'scaleX(0)' },
+          to:   { transform: 'scaleX(1)' },
+        },
+      },
     },
   },
   plugins: [],

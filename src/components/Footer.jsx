@@ -1,136 +1,166 @@
-import { FaLinkedin, FaGithub, FaTwitter, FaHeart } from 'react-icons/fa';
+export default function Footer() {
+  const year = new Date().getFullYear();
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const quickLinks = [
-    { name: 'Home', href: '#' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Team', href: '#team' },
-    { name: 'Contact', href: '#contact' }
-  ];
-
-  const socials = [
-    { icon: FaLinkedin, link: '#', name: 'LinkedIn' },
-    { icon: FaGithub, link: '#', name: 'GitHub' },
-    { icon: FaTwitter, link: '#', name: 'Twitter' }
-  ];
-
-  const scrollToSection = (href) => {
-    if (href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scroll = (href) => {
+    if (href === '#') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative overflow-hidden bg-dark-900 border-t border-white/5">
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl" />
-      
-      <div className="container-custom relative z-10">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 py-16 px-6">
-          {/* Brand Column */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-                <span className="text-2xl font-display font-bold text-white">L</span>
-              </div>
-              <span className="text-2xl font-display font-bold gradient-text">
-                LUTECIA LABS
+    <footer style={{ background: '#000', borderTop: '1px solid #1a1a1a' }}>
+
+      {/* Main footer */}
+      <div className="site-container" style={{ paddingTop: 64, paddingBottom: 48 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr 1fr',
+            gap: 48,
+          }}
+          className="footer-grid"
+        >
+          {/* Brand */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+              <img
+                src="/IMG_1641.JPG"
+                alt="Kyraxon AI"
+                style={{ width: 28, height: 28, objectFit: 'contain', borderRadius: 3 }}
+              />
+              <span
+                className="heading"
+                style={{ fontSize: '1rem', letterSpacing: '0.06em', color: '#fff' }}
+              >
+                KYRAXON AI
               </span>
             </div>
-            <p className="text-gray-400 leading-relaxed">
-              Innovating the future through AI-powered solutions for healthcare and education.
+            <p style={{ color: '#444', fontSize: '0.8rem', lineHeight: 1.7, maxWidth: 260 }}>
+              Scalable AI models, custom software, and full-stack enterprise applications.
+              LLPIN: ACY-7324.
             </p>
-            <div className="flex gap-4">
-              {socials.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.link}
-                  className="w-10 h-10 rounded-lg glass glass-hover flex items-center justify-center text-gray-400 hover:text-primary-500 transition-all duration-300 hover:scale-110"
-                  title={social.name}
+            <p style={{ color: '#333', fontSize: '0.7rem', fontFamily: 'JetBrains Mono, monospace', marginTop: 16, letterSpacing: '0.05em' }}>
+              Hyderabad, Telangana 508207
+            </p>
+          </div>
+
+          {/* Links */}
+          <div>
+            <p className="label" style={{ marginBottom: 24, color: '#333' }}>Navigation</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                ['Home',     '#'],
+                ['About',    '#about'],
+                ['Services', '#services'],
+                ['Projects', '#projects'],
+                ['Team',     '#team'],
+                ['Contact',  '#contact'],
+              ].map(([label, href]) => (
+                <button
+                  key={label}
+                  onClick={() => scroll(href)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    color: '#444',
+                    fontSize: '0.85rem',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    transition: 'color 0.2s',
+                    fontFamily: 'Plus Jakarta Sans, sans-serif',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
                 >
-                  <social.icon className="text-lg" />
-                </a>
+                  {label}
+                </button>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Contact */}
           <div>
-            <h3 className="text-lg font-display font-bold text-white mb-6">
-              Quick Links
-            </h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-gray-400 hover:text-primary-500 transition-colors group flex items-center gap-2"
+            <p className="label" style={{ marginBottom: 24, color: '#333' }}>Get in touch</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <a
+                href="mailto:lutecialabs@gmail.com"
+                style={{ color: '#444', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
+              >
+                lutecialabs@gmail.com
+              </a>
+              <a
+                href="tel:+919391228193"
+                style={{ color: '#444', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
+              >
+                +91 93912 28193
+              </a>
+            </div>
+
+            <div style={{ marginTop: 32 }}>
+              <p className="label" style={{ marginBottom: 16, color: '#333' }}>Team LinkedIn</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {[
+                  ['Sree Madhav', 'https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/'],
+                  ['Poonam Mahunta', 'https://www.linkedin.com/in/poonam-mahunta-539735373/'],
+                  ['Shivani Reddy', 'https://www.linkedin.com/in/nandikonda-shivani-reddy/'],
+                  ['Shravya Puli', 'https://www.linkedin.com/in/shravya-puli/'],
+                ].map(([name, url]) => (
+                  <a
+                    key={name}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#333', fontSize: '0.75rem', textDecoration: 'none', transition: 'color 0.2s' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
                   >
-                    <span className="w-0 h-px bg-primary-500 group-hover:w-4 transition-all duration-300" />
-                    {link.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-display font-bold text-white mb-6">
-              Get in Touch
-            </h3>
-            <div className="space-y-3 text-gray-400">
-              <p className="flex items-start gap-2">
-                <span className="text-primary-500 mt-1">📧</span>
-                <span>lutecialabs@gmail.com</span>
-              </p>
-              <p className="flex items-start gap-2">
-                <span className="text-primary-500 mt-1">�</span>
-                <span>+91 93912 28193</span>
-              </p>
-              <p className="flex items-start gap-2">
-                <span className="text-primary-500 mt-1">�</span>
-                <span>Hyderabad, India</span>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-white/5 py-6 px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-            <p className="flex items-center gap-2">
-              © {currentYear} Lutecia Labs. Made with
-              <FaHeart className="text-primary-500 animate-pulse" />
-              Innovating the Future
-            </p>
-            <div className="flex gap-6">
-              <button className="hover:text-primary-500 transition-colors">
-                Privacy Policy
-              </button>
-              <button className="hover:text-primary-500 transition-colors">
-                Terms of Service
-              </button>
+                    {name} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Disclaimer */}
-      <div className="border-t border-white/5 py-4 px-6 bg-dark-900/50">
-        <div className="container-custom">
-          <p className="text-xs text-gray-500 text-center italic">
-            Team roles are flexible and evolve as we grow. We believe in collaborative leadership where everyone contributes across multiple areas.
-          </p>
+      {/* Bottom bar */}
+      <div style={{ borderTop: '1px solid #111' }}>
+        <div
+          className="site-container footer-bottom-bar"
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingTop: 20,
+            paddingBottom: 20,
+            flexWrap: 'wrap',
+            gap: 12,
+          }}
+        >
+          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#333', letterSpacing: '0.08em' }}>
+            © {year} KYRAXON AI LLP · LLPIN ACY-7324 · ALL RIGHTS RESERVED
+          </span>
+          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#222', letterSpacing: '0.08em' }}>
+            BUILT IN HYDERABAD, INDIA
+          </span>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .footer-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .footer-bottom-bar {
+            padding-bottom: 80px !important; /* Extra padding so the fixed mobile menu doesn't block footer text */
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 16px !important;
+          }
+        }
+      `}</style>
     </footer>
   );
-};
-
-export default Footer;
+}

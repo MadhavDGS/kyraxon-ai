@@ -1,182 +1,236 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FaGlasses, FaBrain, FaHeart, FaGraduationCap, FaRobot, FaChartLine } from 'react-icons/fa';
 
-const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const projects = [
-    {
-      name: "Synapse AR",
-      tagline: "Smart Glasses for Elderly Care",
-      description: "Revolutionary augmented reality glasses designed to enhance the daily lives of elderly individuals through AI-powered assistance.",
-      features: [
-        "Real-time object recognition and medication reminders",
-        "Emergency fall detection and automatic alerts",
-        "Voice-activated assistance and navigation",
-        "Health monitoring and vitals tracking",
-        "Seamless caregiver connectivity"
-      ],
-      icon: FaGlasses,
-      gradient: "from-blue-500 to-cyan-500",
-      bgGradient: "from-blue-500/10 to-cyan-500/10"
-    },
-    {
-      name: "Sarathi",
-      tagline: "AI Educational Companion",
-      description: "An intelligent educational assistant that personalizes the learning experience and provides 24/7 academic support to students.",
-      features: [
-        "Personalized learning paths and recommendations",
-        "Real-time doubt resolution and tutoring",
-        "Interactive study materials and quizzes",
-        "Progress tracking and performance analytics",
-        "Multi-subject expertise with adaptive learning"
-      ],
-      icon: FaBrain,
-      gradient: "from-primary-500 to-yellow-500",
-      bgGradient: "from-primary-500/10 to-yellow-500/10"
-    }
-  ];
-
-  const impactAreas = [
-    {
-      icon: FaHeart,
-      title: "Healthcare",
-      description: "Empowering elderly independence and safety",
-      project: "Synapse AR"
-    },
-    {
-      icon: FaGraduationCap,
-      title: "Education",
-      description: "Democratizing quality education for all",
-      project: "Sarathi"
-    },
-    {
-      icon: FaRobot,
-      title: "AI Innovation",
-      description: "Leveraging cutting-edge machine learning",
-      project: "Both"
-    },
-    {
-      icon: FaChartLine,
-      title: "Social Impact",
-      description: "Creating meaningful change in communities",
-      project: "Both"
-    }
-  ];
-
-  return (
-    <section id="projects" className="section-padding relative overflow-hidden" ref={ref}>
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-b from-dark-800 to-dark-900" />
-      <div className="absolute top-0 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-primary-500/5 rounded-full blur-3xl" />
-      
-      <div className="container-custom relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold gradient-text mb-4 sm:mb-6">
-            Our Projects
-          </h2>
-          <div className="h-1 w-20 sm:w-24 mx-auto bg-gradient-to-r from-transparent via-primary-500 to-transparent rounded-full mb-6 sm:mb-8" />
-          <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
-            Two groundbreaking projects addressing critical needs in healthcare and education
-          </p>
-        </motion.div>
-
-        {/* Projects */}
-        <div className="space-y-8 sm:space-y-12 mb-16 sm:mb-20">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="glass rounded-2xl sm:rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-500 border border-white/5"
-            >
-              <div className={`grid md:grid-cols-2 gap-6 sm:gap-8 p-6 sm:p-8 md:p-12 ${index % 2 === 0 ? '' : 'md:grid-flow-dense'}`}>
-                {/* Content */}
-                <div className={index % 2 === 0 ? '' : 'md:col-start-2'}>
-                  <div className={`inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br ${project.bgGradient} mb-4 sm:mb-6 shadow-lg`}>
-                    <project.icon className={`text-2xl sm:text-3xl bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent`} />
-                  </div>
-                  <h3 className={`text-2xl sm:text-3xl md:text-4xl font-display font-bold bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent mb-2 sm:mb-3`}>
-                    {project.name}
-                  </h3>
-                  <p className="text-lg sm:text-xl text-gray-300 mb-4 sm:mb-6 font-medium">
-                    {project.tagline}
-                  </p>
-                  <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <button className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r ${project.gradient} text-white font-semibold hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-300 hover:scale-105 text-sm sm:text-base`}>
-                    Learn More →
-                  </button>
-                </div>
-
-                {/* Features */}
-                <div className={index % 2 === 0 ? '' : 'md:col-start-1 md:row-start-1'}>
-                  <div className="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 border border-white/5 shadow-xl">
-                    <h4 className="text-lg sm:text-xl font-display font-bold text-white mb-4">
-                      Key Features
-                    </h4>
-                    <ul className="space-y-3">
-                      {project.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-gray-300 text-sm sm:text-base">
-                          <span className={`inline-block w-1.5 h-1.5 rounded-full bg-gradient-to-r ${project.gradient} mt-2 flex-shrink-0`} />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Impact Areas */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-center text-white mb-8 sm:mb-12 px-4">
-            Impact Areas
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {impactAreas.map((area, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
-                className="glass glass-hover rounded-xl sm:rounded-2xl p-5 sm:p-6 text-center group border border-white/5 shadow-xl hover:shadow-primary-500/20"
-              >
-                <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-primary-500/10 mb-3 sm:mb-4 group-hover:bg-primary-500/20 transition-colors shadow-lg">
-                  <area.icon className="text-xl sm:text-2xl text-primary-500" />
-                </div>
-                <h4 className="text-base sm:text-lg font-display font-bold text-white mb-2">
-                  {area.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">
-                  {area.description}
-                </p>
-                <span className="text-xs text-primary-500 font-medium">
-                  {area.project}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show:   { opacity: 1, y:  0, transition: { duration: 0.55, ease: [0.22,1,0.36,1] } },
 };
 
-export default Projects;
+const stagger = {
+  hidden: {},
+  show:   { transition: { staggerChildren: 0.1 } },
+};
+
+const projects = [
+  {
+    index: '01',
+    type: 'Client Delivery',
+    name: 'Ekthaa Product Suite',
+    tagline: 'Business & AI Discovery Platform',
+    desc: 'End-to-end delivery of a local business discovery suite. Includes a React Native mobile app for business management, a full-stack React/Flask web portal, and a custom RAG-powered AI chatbot. Live on iOS and Android.',
+    stack: ['React Native', 'React.js', 'Flask', 'RAG', 'GCP'],
+    award: 'Live on App Store & Play Store',
+    patent: null,
+  },
+  {
+    index: '02',
+    type: 'Internal Product',
+    name: 'Synapse AR',
+    tagline: 'Smart AI Glasses for Elderly Care',
+    desc: 'Real-time object & medicine recognition on wearable hardware. Fall detection with automatic Telegram alerts. Custom 3D-printed frame with Raspberry Pi and ESP32-CAM.',
+    stack: ['YOLOv11', 'Raspberry Pi', 'ESP32', 'Flask', 'OpenCV'],
+    award: '2nd Place · Microsoft IDC Hackcelerate (500+ teams)',
+    patent: null,
+  },
+  {
+    index: '03',
+    type: 'Internal Product',
+    name: 'Sarathi',
+    tagline: 'AI Educational Platform',
+    desc: 'Accessibility-first learning platform with eye-tracking navigation for motor-impaired users, Gemini API quiz generation, Redis caching (40% query reduction), and deployed on GCP.',
+    stack: ['Flask', 'MediaPipe', 'Redis', 'GCP', 'Docker', 'Gemini API'],
+    award: '1st Place · Vyoma National Hackathon (230+ teams)',
+    patent: null,
+  },
+  {
+    index: '04',
+    type: 'Internal Product',
+    name: 'Sign Language System',
+    tagline: 'Bidirectional Edge Wearable',
+    desc: "India's first offline two-way sign language wearable for 70M+ deaf/mute individuals. Raspberry Pi 4, IR sensors, 9-axis IMU, Vosk speech recognition, spaCy NLP. Patent filed.",
+    stack: ['Vosk', 'spaCy', 'ONNX', 'Raspberry Pi', 'Flask'],
+    award: '1st Place · CBIT SUDHEE · AICTE APF Finalist',
+    patent: 'Patent No. 202541069008',
+  },
+  {
+    index: '05',
+    type: 'Internal Product',
+    name: 'Aarohan',
+    tagline: 'AI Mental Wellness Platform',
+    desc: 'Full-stack mental health platform powered by Google Gemini LLM. NLP-based crisis pattern detection, multilingual support, content filtering, and real-time WebSocket therapy chat.',
+    stack: ['Gemini API', 'Flask', 'NLP', 'WebSocket', 'Python'],
+    award: 'Live & deployed',
+    patent: null,
+  },
+];
+
+export default function Projects() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+
+  return (
+    <section id="projects" className="section" style={{ background: 'var(--surface)', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+      <div className="site-container">
+        <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+
+          {/* Header */}
+          <motion.div variants={fadeUp} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24, marginBottom: 64 }}>
+            <div>
+              <span className="label" style={{ display: 'block', marginBottom: 16 }}>Selected Work</span>
+              <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: '#fff' }}>
+                Shipped.<br />
+                <span className="gold-gradient">Not conceptual.</span>
+              </h2>
+            </div>
+            <p style={{ maxWidth: 360, color: '#666', lineHeight: 1.7, fontSize: '0.875rem', paddingBottom: 8 }}>
+              A mix of enterprise client deliveries and our own internal IP — addressing real gaps in business operations, healthcare, and accessibility.
+            </p>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="rule" style={{ marginBottom: 0 }} />
+
+          {/* Projects list */}
+          <motion.div variants={stagger}>
+            {projects.map((p, i) => (
+              <motion.div
+                key={p.index}
+                variants={fadeUp}
+                style={{
+                  borderBottom: '1px solid #1a1a1a',
+                  transition: 'background 0.2s',
+                  cursor: 'default',
+                }}
+                className="project-row"
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.paddingLeft = '16px'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0'; }}
+              >
+                {/* Index & Type */}
+                <div className="project-index-col">
+                  <div className="label" style={{ color: '#333', marginBottom: 8 }}>{p.index}</div>
+                  <div className="project-type-tag" style={{ 
+                    fontFamily: 'JetBrains Mono, monospace', 
+                    fontSize: '0.55rem', 
+                    letterSpacing: '0.1em', 
+                    textTransform: 'uppercase', 
+                    color: p.type === 'Client Delivery' ? 'var(--gold)' : '#555',
+                  }}>
+                    {p.type}
+                  </div>
+                </div>
+
+                {/* Left col */}
+                <div>
+                  <h3
+                    className="heading"
+                    style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', color: '#fff', marginBottom: 6 }}
+                  >
+                    {p.name}
+                  </h3>
+                  <p style={{ color: 'var(--gold)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16 }}>
+                    {p.tagline}
+                  </p>
+                  <p style={{ color: '#666', lineHeight: 1.7, fontSize: '0.875rem', marginBottom: 20 }}>{p.desc}</p>
+                  {p.patent && (
+                    <div style={{ marginBottom: 16 }}>
+                      <span className="tag" style={{ background: 'rgba(201,168,76,0.12)', borderColor: 'rgba(201,168,76,0.35)', color: 'var(--gold)', display: 'inline-flex', alignItems: 'center' }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 6 }}>
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        {p.patent}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right col */}
+                <div>
+                  <div style={{ marginBottom: 20 }}>
+                    <div className="label" style={{ marginBottom: 10, color: '#444' }}>Tech stack</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {p.stack.map((t) => (
+                        <span key={t} className="tag">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      padding: '12px 16px',
+                      background: 'rgba(201,168,76,0.05)',
+                      borderLeft: '2px solid var(--gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 10 }}>
+                      <circle cx="12" cy="8" r="6"></circle>
+                      <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                    </svg>
+                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: 'var(--gold)', letterSpacing: '0.05em' }}>
+                      {p.award}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+        </motion.div>
+      </div>
+      
+      <style>{`
+        .project-row {
+          display: grid;
+          grid-template-columns: 64px 1fr 1fr;
+          gap: 0 48px;
+          align-items: start;
+          padding: 40px 0;
+        }
+        .project-index-col { padding-top: 4px; }
+        .project-type-tag {
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
+        }
+        
+        @media (max-width: 900px) {
+          .project-row {
+            grid-template-columns: 48px 1fr;
+            gap: 24px 32px;
+          }
+          .project-row > div:nth-child(3) {
+            grid-column: 2 / 3;
+          }
+        }
+        @media (max-width: 600px) {
+          .project-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 40px 0;
+          }
+          .project-index-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 0;
+          }
+          .project-index-col > .label {
+            margin-bottom: 0 !important;
+            font-size: 1.1rem;
+          }
+          .project-type-tag {
+            writing-mode: horizontal-tb !important;
+            transform: none !important;
+            margin-top: 0 !important;
+            padding: 4px 8px;
+            background: #111;
+            border-radius: 2px;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
