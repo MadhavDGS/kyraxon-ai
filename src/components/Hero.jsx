@@ -16,7 +16,7 @@ export default function Hero() {
     <section
       style={{
         minHeight: '100svh',
-        background: '#000',
+        background: 'var(--bg)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -54,7 +54,7 @@ export default function Hero() {
               lineHeight: 1.0,
               letterSpacing: '-0.03em',
               marginBottom: 32,
-              color: '#fff',
+              color: 'var(--text)',
               maxWidth: '100%',
             }}
           >
@@ -68,7 +68,7 @@ export default function Hero() {
             variants={item}
             style={{
               fontSize: 'clamp(0.95rem, 1.6vw, 1.15rem)',
-              color: '#888',
+              color: 'var(--text-secondary)',
               lineHeight: 1.8,
               maxWidth: 560,
               marginBottom: 20,
@@ -88,7 +88,7 @@ export default function Hero() {
             style={{
               fontFamily: 'JetBrains Mono, monospace',
               fontSize: 'clamp(0.75rem, 1.1vw, 0.85rem)',
-              color: '#3a3a3a',
+              color: 'var(--text-muted)',
               marginBottom: 52,
               minHeight: '1.5em',
               letterSpacing: '0.04em',
@@ -133,7 +133,7 @@ export default function Hero() {
             variants={item}
             className="hero-stats"
             style={{
-              borderTop: '1px solid #1a1a1a',
+              borderTop: '1px solid var(--border)',
               paddingTop: 36,
               display: 'grid',
               gridTemplateColumns: 'repeat(4, auto)',
@@ -152,7 +152,7 @@ export default function Hero() {
                 style={{
                   paddingRight: 48,
                   paddingLeft: i === 0 ? 0 : 48,
-                  borderLeft: i === 0 ? 'none' : '1px solid #1a1a1a',
+                  borderLeft: i === 0 ? 'none' : '1px solid var(--border)',
                 }}
               >
                 <div style={{
@@ -171,7 +171,7 @@ export default function Hero() {
                   fontSize: '0.6rem',
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
-                  color: '#444',
+                  color: 'var(--text-muted)',
                 }}>
                   {s.l}
                 </div>
@@ -183,7 +183,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom border */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, background: '#1a1a1a' }} />
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, background: 'var(--border)' }} />
 
       {/* Responsive */}
       <style>{`

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,8 +12,12 @@ import Footer from './components/Footer';
 import AnimatedCursor from './components/AnimatedCursor';
 
 function App() {
+  useEffect(() => {
+    document.body.classList.add('light-theme');
+  }, []);
+
   return (
-    <div style={{ background: '#000', minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh', transition: 'background-color 0.6s, color 0.6s' }}>
       <AnimatedCursor />
       <Navbar />
       <main>

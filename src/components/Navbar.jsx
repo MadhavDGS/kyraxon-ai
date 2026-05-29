@@ -36,8 +36,8 @@ export default function Navbar() {
           left:       0,
           right:      0,
           zIndex:     100,
-          background: scrolled ? 'rgba(0,0,0,0.92)' : 'transparent',
-          borderBottom: scrolled ? '1px solid #1a1a1a' : '1px solid transparent',
+          background: scrolled ? 'var(--nav-bg)' : 'transparent',
+          borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
           backdropFilter: scrolled ? 'blur(16px)' : 'none',
           transition: 'background 0.3s, border-color 0.3s, backdrop-filter 0.3s',
         }}
@@ -55,7 +55,7 @@ export default function Navbar() {
                 alt="Kyraxon AI"
                 style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 4 }}
               />
-              <span className="heading" style={{ fontSize: '1.05rem', letterSpacing: '0.06em', color: '#fff' }}>
+              <span className="heading" style={{ fontSize: '1.05rem', letterSpacing: '0.06em', color: 'var(--text)' }}>
                 KYRAXON AI
               </span>
             </button>
@@ -74,7 +74,7 @@ export default function Navbar() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#999',
+                    color: 'var(--text-secondary)',
                     fontFamily: 'Plus Jakarta Sans, sans-serif',
                     fontSize: '0.85rem',
                     fontWeight: 500,
@@ -82,8 +82,8 @@ export default function Navbar() {
                     transition: 'color 0.2s',
                     padding: '8px 0',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#999')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                 >
                   {l.label}
                 </button>
@@ -113,10 +113,10 @@ export default function Navbar() {
               bottom: 0;
               left: 0;
               right: 0;
-              background: rgba(10,10,10,0.95);
+              background: var(--nav-bg);
               backdrop-filter: blur(12px);
               -webkit-backdrop-filter: blur(12px);
-              border-top: 1px solid #1a1a1a;
+              border-top: 1px solid var(--border);
               width: 100%;
               padding: 16px 20px !important;
               justify-content: space-between;

@@ -23,14 +23,14 @@ export default function TechStack() {
   return (
     <section 
       style={{ 
-        background: '#0a0a0a', 
-        borderTop: '1px solid #1a1a1a',
-        borderBottom: '1px solid #1a1a1a',
+        background: 'var(--surface)', 
+        borderTop: '1px solid var(--border)',
+        borderBottom: '1px solid var(--border)',
         padding: '48px 0',
       }}
     >
       <div className="site-container" style={{ marginBottom: 32, textAlign: 'center' }}>
-        <span className="label" style={{ color: '#444' }}>Technologies we build with</span>
+        <span className="label" style={{ color: 'var(--text-muted)' }}>Technologies we build with</span>
       </div>
 
       <div className="marquee-container">

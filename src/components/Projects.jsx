@@ -69,7 +69,7 @@ export default function Projects() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="projects" className="section" style={{ background: 'var(--surface)', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+    <section id="projects" className="section" style={{ borderTop: '1px solid var(--border)' }} ref={ref}>
       <div className="site-container">
         <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
 
@@ -77,12 +77,12 @@ export default function Projects() {
           <motion.div variants={fadeUp} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24, marginBottom: 64 }}>
             <div>
               <span className="label" style={{ display: 'block', marginBottom: 16 }}>Selected Work</span>
-              <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: '#fff' }}>
+              <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: 'var(--text)' }}>
                 Shipped.<br />
                 <span className="gold-gradient">Not conceptual.</span>
               </h2>
             </div>
-            <p style={{ maxWidth: 360, color: '#666', lineHeight: 1.7, fontSize: '0.875rem', paddingBottom: 8 }}>
+            <p style={{ maxWidth: 360, color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.875rem', paddingBottom: 8 }}>
               A mix of enterprise client deliveries and our own internal IP — addressing real gaps in business operations, healthcare, and accessibility.
             </p>
           </motion.div>
@@ -96,23 +96,21 @@ export default function Projects() {
                 key={p.index}
                 variants={fadeUp}
                 style={{
-                  borderBottom: '1px solid #1a1a1a',
+                  borderBottom: '1px solid var(--border)',
                   transition: 'background 0.2s',
                   cursor: 'default',
                 }}
                 className="project-row"
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.paddingLeft = '16px'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0'; }}
               >
                 {/* Index & Type */}
                 <div className="project-index-col">
-                  <div className="label" style={{ color: '#333', marginBottom: 8 }}>{p.index}</div>
+                  <div className="label" style={{ color: 'var(--text-secondary)', marginBottom: 8 }}>{p.index}</div>
                   <div className="project-type-tag" style={{ 
                     fontFamily: 'JetBrains Mono, monospace', 
                     fontSize: '0.55rem', 
                     letterSpacing: '0.1em', 
                     textTransform: 'uppercase', 
-                    color: p.type === 'Client Delivery' ? 'var(--gold)' : '#555',
+                    color: p.type === 'Client Delivery' ? 'var(--gold)' : 'var(--text-muted)',
                   }}>
                     {p.type}
                   </div>
@@ -122,14 +120,14 @@ export default function Projects() {
                 <div>
                   <h3
                     className="heading"
-                    style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', color: '#fff', marginBottom: 6 }}
+                    style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', color: 'var(--text)', marginBottom: 6 }}
                   >
                     {p.name}
                   </h3>
                   <p style={{ color: 'var(--gold)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16 }}>
                     {p.tagline}
                   </p>
-                  <p style={{ color: '#666', lineHeight: 1.7, fontSize: '0.875rem', marginBottom: 20 }}>{p.desc}</p>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.875rem', marginBottom: 20 }}>{p.desc}</p>
                   {p.patent && (
                     <div style={{ marginBottom: 16 }}>
                       <span className="tag" style={{ background: 'rgba(201,168,76,0.12)', borderColor: 'rgba(201,168,76,0.35)', color: 'var(--gold)', display: 'inline-flex', alignItems: 'center' }}>
@@ -149,7 +147,7 @@ export default function Projects() {
                 {/* Right col */}
                 <div>
                   <div style={{ marginBottom: 20 }}>
-                    <div className="label" style={{ marginBottom: 10, color: '#444' }}>Tech stack</div>
+                    <div className="label" style={{ marginBottom: 10, color: 'var(--text-muted)' }}>Tech stack</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                       {p.stack.map((t) => (
                         <span key={t} className="tag">{t}</span>
@@ -188,6 +186,24 @@ export default function Projects() {
           gap: 0 48px;
           align-items: start;
           padding: 40px 0;
+          transition: background 0.3s, padding-left 0.3s;
+        }
+        .project-row:hover {
+          --gold: #c9a84c;
+          --gold-light: #e8c96e;
+          --gold-dark: #a8862a;
+          --bg: #000000;
+          --surface: #0a0a0a;
+          --surface2: #111111;
+          --surface3: #1a1a1a;
+          --border: #222222;
+          --border-gold: rgba(201, 168, 76, 0.25);
+          --text: #ffffff;
+          --text-muted: #6b6b6b;
+          --text-secondary: #999999;
+          
+          background: var(--surface);
+          padding-left: 16px;
         }
         .project-index-col { padding-top: 4px; }
         .project-type-tag {
@@ -226,7 +242,7 @@ export default function Projects() {
             transform: none !important;
             margin-top: 0 !important;
             padding: 4px 8px;
-            background: #111;
+            background: var(--surface);
             border-radius: 2px;
           }
         }

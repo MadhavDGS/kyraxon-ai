@@ -39,14 +39,14 @@ export default function Process() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="process" className="section" style={{ background: '#000', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+    <section id="process" className="section" style={{ borderTop: '1px solid var(--border)' }} ref={ref}>
       <div className="site-container">
         <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
           
           {/* Header */}
           <motion.div variants={fadeUp} style={{ marginBottom: 72 }}>
             <span className="label" style={{ display: 'block', marginBottom: 16 }}>Our Process</span>
-            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', color: '#fff', maxWidth: '18ch' }}>
+            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', color: 'var(--text)', maxWidth: '18ch' }}>
               Execution.<br />
               <span className="gold-gradient">End-to-end.</span>
             </h2>
@@ -68,17 +68,17 @@ export default function Process() {
                 style={{
                   padding: '32px 0',
                   borderTop: '2px solid',
-                  borderColor: i === 0 ? 'var(--gold)' : '#1a1a1a',
+                  borderColor: i === 0 ? 'var(--gold)' : 'var(--border)',
                   position: 'relative',
                 }}
               >
-                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: i === 0 ? 'var(--gold)' : '#555', marginBottom: 24, letterSpacing: '0.05em' }}>
+                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: i === 0 ? 'var(--gold)' : 'var(--text-muted)', marginBottom: 24, letterSpacing: '0.05em' }}>
                   STEP {s.n}
                 </div>
-                <h3 className="heading" style={{ fontSize: '1.25rem', color: '#fff', marginBottom: 16 }}>
+                <h3 className="heading" style={{ fontSize: '1.25rem', color: 'var(--text)', marginBottom: 16 }}>
                   {s.title}
                 </h3>
-                <p style={{ color: '#666', lineHeight: 1.7, fontSize: '0.9rem' }}>
+                <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.9rem' }}>
                   {s.desc}
                 </p>
               </motion.div>

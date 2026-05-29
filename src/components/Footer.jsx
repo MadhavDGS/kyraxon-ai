@@ -7,7 +7,7 @@ export default function Footer() {
   };
 
   return (
-    <footer style={{ background: '#000', borderTop: '1px solid #1a1a1a' }}>
+    <footer style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }}>
 
       {/* Main footer */}
       <div className="site-container" style={{ paddingTop: 64, paddingBottom: 48 }}>
@@ -29,23 +29,23 @@ export default function Footer() {
               />
               <span
                 className="heading"
-                style={{ fontSize: '1rem', letterSpacing: '0.06em', color: '#fff' }}
+                style={{ fontSize: '1rem', letterSpacing: '0.06em', color: 'var(--text)' }}
               >
                 KYRAXON AI
               </span>
             </div>
-            <p style={{ color: '#444', fontSize: '0.8rem', lineHeight: 1.7, maxWidth: 260 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.7, maxWidth: 260 }}>
               Scalable AI models, custom software, and full-stack enterprise applications.
               LLPIN: ACY-7324.
             </p>
-            <p style={{ color: '#333', fontSize: '0.7rem', fontFamily: 'JetBrains Mono, monospace', marginTop: 16, letterSpacing: '0.05em' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.7rem', fontFamily: 'JetBrains Mono, monospace', marginTop: 16, letterSpacing: '0.05em' }}>
               Hyderabad, Telangana 508207
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <p className="label" style={{ marginBottom: 24, color: '#333' }}>Navigation</p>
+            <p className="label" style={{ marginBottom: 24, color: 'var(--text-secondary)' }}>Navigation</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 ['Home',     '#'],
@@ -62,7 +62,7 @@ export default function Footer() {
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: '#444',
+                    color: 'var(--text-muted)',
                     fontSize: '0.85rem',
                     textAlign: 'left',
                     cursor: 'pointer',
@@ -70,7 +70,7 @@ export default function Footer() {
                     fontFamily: 'Plus Jakarta Sans, sans-serif',
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                 >
                   {label}
                 </button>
@@ -80,28 +80,28 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="label" style={{ marginBottom: 24, color: '#333' }}>Get in touch</p>
+            <p className="label" style={{ marginBottom: 24, color: 'var(--text-secondary)' }}>Get in touch</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <a
                 href="mailto:lutecialabs@gmail.com"
-                style={{ color: '#444', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
+                style={{ color: 'var(--text-muted)', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
               >
                 lutecialabs@gmail.com
               </a>
               <a
                 href="tel:+919391228193"
-                style={{ color: '#444', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
+                style={{ color: 'var(--text-muted)', fontSize: '0.8rem', textDecoration: 'none', fontFamily: 'JetBrains Mono, monospace', transition: 'color 0.2s' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = '#444')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
               >
                 +91 93912 28193
               </a>
             </div>
 
             <div style={{ marginTop: 32 }}>
-              <p className="label" style={{ marginBottom: 16, color: '#333' }}>Team LinkedIn</p>
+              <p className="label" style={{ marginBottom: 16, color: 'var(--text-secondary)' }}>Team LinkedIn</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {[
                   ['Sree Madhav', 'https://www.linkedin.com/in/sree-madhav-pelli-b2a015329/'],
@@ -114,9 +114,9 @@ export default function Footer() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: '#333', fontSize: '0.75rem', textDecoration: 'none', transition: 'color 0.2s' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                    style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', textDecoration: 'none', transition: 'color 0.2s' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                   >
                     {name} ↗
                   </a>
@@ -128,7 +128,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div style={{ borderTop: '1px solid #111' }}>
+      <div style={{ borderTop: '1px solid var(--border)' }}>
         <div
           className="site-container footer-bottom-bar"
           style={{
@@ -141,10 +141,10 @@ export default function Footer() {
             gap: 12,
           }}
         >
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#333', letterSpacing: '0.08em' }}>
+          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: 'var(--text-secondary)', letterSpacing: '0.08em' }}>
             © {year} KYRAXON AI LLP · LLPIN ACY-7324 · ALL RIGHTS RESERVED
           </span>
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#222', letterSpacing: '0.08em' }}>
+          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
             BUILT IN HYDERABAD, INDIA
           </span>
         </div>

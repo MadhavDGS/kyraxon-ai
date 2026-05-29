@@ -16,14 +16,14 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="contact" className="section" style={{ background: 'var(--surface)', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+    <section id="contact" className="section force-dark" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }} ref={ref}>
       <div className="site-container">
         <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
 
           {/* Header */}
           <motion.div variants={fadeUp} style={{ marginBottom: 72 }}>
             <span className="label" style={{ display: 'block', marginBottom: 16 }}>Contact</span>
-            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', color: '#fff', maxWidth: '16ch', lineHeight: 0.95 }}>
+            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', color: 'var(--text)', maxWidth: '16ch', lineHeight: 0.95 }}>
               Let&apos;s build<br />
               <span className="gold-gradient">something real.</span>
             </h2>
@@ -39,7 +39,7 @@ export default function Contact() {
           >
             {/* Left — info */}
             <motion.div variants={fadeUp}>
-              <p style={{ color: '#666', lineHeight: 1.8, fontSize: '1rem', marginBottom: 48 }}>
+              <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, fontSize: '1rem', marginBottom: 48 }}>
                 We&apos;re open to enterprise contracts, custom software development, freelance AI projects, and partnerships.
                 Reach us directly — no forms, no delays.
               </p>
@@ -58,21 +58,21 @@ export default function Contact() {
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       padding: '20px 0',
-                      borderBottom: '1px solid #1a1a1a',
+                      borderBottom: '1px solid var(--border)',
                     }}
                   >
-                    <span className="label" style={{ color: '#333' }}>{item.label}</span>
+                    <span className="label" style={{ color: 'var(--text-secondary)' }}>{item.label}</span>
                     {item.href ? (
                       <a
                         href={item.href}
-                        style={{ color: '#999', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem', textDecoration: 'none', transition: 'color 0.2s' }}
+                        style={{ color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem', textDecoration: 'none', transition: 'color 0.2s' }}
                         onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = '#999')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
                       >
                         {item.value} ↗
                       </a>
                     ) : (
-                      <span style={{ color: '#666', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem' }}>{item.value}</span>
+                      <span style={{ color: 'var(--text-muted)', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem' }}>{item.value}</span>
                     )}
                   </div>
                 ))}
@@ -83,8 +83,8 @@ export default function Contact() {
             <motion.div variants={fadeUp}>
               <div
                 style={{
-                  background: '#0a0a0a',
-                  border: '1px solid #1a1a1a',
+                  background: 'var(--surface2)',
+                  border: '1px solid var(--border)',
                   padding: '48px',
                   height: '100%',
                   display: 'flex',
@@ -109,10 +109,10 @@ export default function Contact() {
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
                     />
                   </div>
-                  <h3 className="heading" style={{ fontSize: '1.4rem', color: '#fff', marginBottom: 16 }}>
+                  <h3 className="heading" style={{ fontSize: '1.4rem', color: 'var(--text)', marginBottom: 16 }}>
                     Partner with Kyraxon AI
                   </h3>
-                  <p style={{ color: '#555', lineHeight: 1.7, fontSize: '0.875rem', marginBottom: 32 }}>
+                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.875rem', marginBottom: 32 }}>
                     Whether you&apos;re an enterprise, startup, investor, or academic institution —
                     we build technology systems that scale.
                   </p>

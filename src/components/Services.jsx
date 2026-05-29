@@ -16,25 +16,25 @@ const services = [
     title: 'AI & Machine Learning',
     items: ['Computer Vision Solutions', 'Predictive Modeling', 'LLM Integration'],
     colSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    bg: '#0a0a0a',
+    bg: 'var(--surface)',
   },
   {
     title: 'Digital Platforms',
     items: ['Web Application Development', 'Mobile App Development', 'Custom Software'],
     colSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    bg: '#0f0f0f',
+    bg: 'var(--surface2)',
   },
   {
     title: 'Edge & IoT',
     items: ['IoT & Smart Devices', 'Hardware Integration'],
     colSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    bg: '#141414',
+    bg: 'var(--surface3)',
   },
   {
     title: 'Execution',
     items: ['MVP & Prototypes', 'Automation Tools'],
     colSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    bg: '#0a0a0a',
+    bg: 'var(--surface)',
   },
 ];
 
@@ -43,17 +43,17 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="services" className="section" style={{ background: '#000', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+    <section id="services" className="section" style={{ borderTop: '1px solid var(--border)' }} ref={ref}>
       <div className="site-container">
         <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
 
           {/* Header */}
           <motion.div variants={fadeUp} style={{ marginBottom: 64 }}>
             <span className="label" style={{ display: 'block', marginBottom: 16 }}>Capabilities</span>
-            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: '#fff', marginBottom: 20 }}>
+            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: 'var(--text)', marginBottom: 20 }}>
               What we <span className="gold-gradient">engineer.</span>
             </h2>
-            <p style={{ color: '#666', fontSize: '1rem', lineHeight: 1.7, maxWidth: 500 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.7, maxWidth: 500 }}>
               From edge devices to cloud infrastructure, we build scalable solutions across the entire technology stack.
             </p>
           </motion.div>
@@ -73,7 +73,7 @@ export default function Services() {
                 style={{ 
                   padding: '40px', 
                   background: svc.bg,
-                  border: '1px solid #1a1a1a',
+                  border: '1px solid var(--border)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -82,12 +82,12 @@ export default function Services() {
                   overflow: 'hidden'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)';
+                  e.currentTarget.style.borderColor = 'var(--border-gold)';
                   const overlay = e.currentTarget.querySelector('.hover-glow');
                   if (overlay) overlay.style.opacity = '1';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#1a1a1a';
+                  e.currentTarget.style.borderColor = 'var(--border)';
                   const overlay = e.currentTarget.querySelector('.hover-glow');
                   if (overlay) overlay.style.opacity = '0';
                 }}
@@ -105,14 +105,14 @@ export default function Services() {
 
                 <div>
                   <span className="label" style={{ display: 'block', marginBottom: 24, color: 'var(--gold)' }}>0{i+1}</span>
-                  <h3 className="heading" style={{ fontSize: '1.5rem', color: '#fff', marginBottom: 24 }}>{svc.title}</h3>
+                  <h3 className="heading" style={{ fontSize: '1.5rem', color: 'var(--text)', marginBottom: 24 }}>{svc.title}</h3>
                 </div>
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   {svc.items.map((item, j) => (
                     <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <div style={{ width: 4, height: 4, background: '#444', borderRadius: '50%' }} />
-                      <span style={{ color: '#888', fontSize: '0.9rem', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{item}</span>
+                      <div style={{ width: 4, height: 4, background: 'var(--text-muted)', borderRadius: '50%' }} />
+                      <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>{item}</span>
                     </div>
                   ))}
                 </div>
@@ -125,8 +125,8 @@ export default function Services() {
               className="col-span-1 md:col-span-2 lg:col-span-4 card"
               style={{
                 padding: '32px 40px',
-                background: 'linear-gradient(90deg, #0a0a0a, #050505)',
-                border: '1px solid #1a1a1a',
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
                 borderLeft: '2px solid var(--gold)',
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -135,11 +135,11 @@ export default function Services() {
                 gap: 24
               }}
               onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)'}
-              onMouseLeave={(e) => e.currentTarget.style.borderColor = '#1a1a1a'}
+              onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border)'}
             >
               <div>
-                <h4 className="heading" style={{ color: '#fff', fontSize: '1.2rem', marginBottom: 8 }}>Need something specific?</h4>
-                <p style={{ color: '#666', fontSize: '0.9rem' }}>We take up custom technology projects tailored precisely to your requirements.</p>
+                <h4 className="heading" style={{ color: 'var(--text)', fontSize: '1.2rem', marginBottom: 8 }}>Need something specific?</h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>We take up custom technology projects tailored precisely to your requirements.</p>
               </div>
               <button 
                 className="btn-outline" 

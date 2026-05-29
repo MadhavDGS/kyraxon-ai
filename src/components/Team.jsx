@@ -74,18 +74,18 @@ export default function Team() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="team" className="section" style={{ background: '#000', borderTop: '1px solid #1a1a1a' }} ref={ref}>
+    <section id="team" className="section force-dark" style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)' }} ref={ref}>
       <div className="site-container">
         <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
 
           {/* Header */}
           <motion.div variants={fadeUp} style={{ marginBottom: 64 }}>
             <span className="label" style={{ display: 'block', marginBottom: 16 }}>The founders</span>
-            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: '#fff', marginBottom: 20 }}>
+            <h2 className="display" style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', color: 'var(--text)', marginBottom: 20 }}>
               Five designated<br />
               <span className="gold-gradient">partners.</span>
             </h2>
-            <p style={{ color: '#555', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 480 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 480 }}>
             A multidisciplinary team of AI engineers, product builders, and strategists. Registered LLP — LLPIN ACY-7324.
           </p>
           </motion.div>
@@ -100,14 +100,14 @@ export default function Team() {
                 variants={fadeUp}
                 className="team-row"
                 style={{
-                  borderBottom: '1px solid #111',
+                  borderBottom: '1px solid var(--border)',
                   transition: 'background 0.2s, padding-left 0.2s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#0a0a0a'; e.currentTarget.style.paddingLeft = '12px'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface)'; e.currentTarget.style.paddingLeft = '12px'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0'; }}
               >
                 {/* Index */}
-                <span className="label" style={{ color: '#2a2a2a', paddingTop: 6 }}>{m.index}</span>
+                <span className="label" style={{ color: 'var(--text-secondary)', paddingTop: 6 }}>{m.index}</span>
 
                 {/* Avatar */}
                 <div style={{ flexShrink: 0 }}>
@@ -119,7 +119,7 @@ export default function Team() {
                         width: 52, height: 52,
                         borderRadius: 2,
                         objectFit: 'cover',
-                        border: '1px solid #1a1a1a',
+                        border: '1px solid var(--border)',
                         filter: 'grayscale(100%)',
                         transition: 'filter 0.3s ease',
                       }}
@@ -129,15 +129,15 @@ export default function Team() {
                         e.target.style.display = 'none';
                         const el = document.createElement('div');
                         el.innerText = m.name[0];
-                        el.style.cssText = 'width:52px;height:52px;background:#111;border:1px solid #222;display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.2rem;color:#c9a84c;border-radius:2px;';
+                        el.style.cssText = 'width:52px;height:52px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.2rem;color:var(--gold);border-radius:2px;';
                         e.target.parentNode.appendChild(el);
                       }}
                     />
                   ) : (
                     <div style={{
                       width: 52, height: 52,
-                      background: '#111',
-                      border: '1px solid #222',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
                       borderRadius: 2,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontFamily: 'Syne',
@@ -151,9 +151,9 @@ export default function Team() {
 
                 {/* Name + role + stack */}
                 <div>
-                  <h3 className="heading" style={{ fontSize: '1.1rem', color: '#fff', marginBottom: 4 }}>{m.name}</h3>
+                  <h3 className="heading" style={{ fontSize: '1.1rem', color: 'var(--text)', marginBottom: 4 }}>{m.name}</h3>
                   <p className="label" style={{ color: 'var(--gold)', marginBottom: 12 }}>{m.role}</p>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#444', lineHeight: 1.6 }}>{m.stack}</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{m.stack}</p>
                 </div>
 
                 {/* Highlights + links */}
@@ -163,10 +163,10 @@ export default function Team() {
                       <li
                         key={i}
                         style={{
-                          color: '#555',
+                          color: 'var(--text-muted)',
                           fontSize: '0.78rem',
                           paddingLeft: 12,
-                          borderLeft: '1px solid #222',
+                          borderLeft: '1px solid var(--border)',
                           marginBottom: 6,
                           lineHeight: 1.5,
                         }}
@@ -178,27 +178,27 @@ export default function Team() {
                   <div style={{ display: 'flex', gap: 12 }}>
                     {m.linkedin && (
                       <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="label"
-                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
+                        style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}
                         onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                       >
                         LinkedIn ↗
                       </a>
                     )}
                     {m.github && (
                       <a href={m.github} target="_blank" rel="noopener noreferrer" className="label"
-                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                        style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                       >
                         GitHub ↗
                       </a>
                     )}
                     {m.email && (
                       <a href={`mailto:${m.email}`} className="label"
-                        style={{ color: '#333', textDecoration: 'none', transition: 'color 0.2s' }}
+                        style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}
                         onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = '#333')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                       >
                         Email ↗
                       </a>
