@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import Dither from './Dither';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -16,9 +17,23 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="contact" className="section force-dark" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }} ref={ref}>
-      <div className="site-container">
-        <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'}>
+    <section id="contact" className="section force-dark" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)', position: 'relative', overflow: 'hidden' }} ref={ref}>
+      {/* Background Dither Effect */}
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, opacity: 0.1, pointerEvents: 'auto' }}>
+        <Dither
+          waveColor={[0.8, 0.66, 0.3]}
+          disableAnimation={false}
+          enableMouseInteraction={true}
+          mouseRadius={0.4}
+          colorNum={4}
+          waveAmplitude={0.3}
+          waveFrequency={2.5}
+          waveSpeed={0.08}
+        />
+      </div>
+
+      <div className="site-container" style={{ position: 'relative', zIndex: 1, pointerEvents: 'none' }}>
+        <motion.div variants={stagger} initial="hidden" animate={inView ? 'show' : 'hidden'} style={{ pointerEvents: 'auto' }}>
 
           {/* Header */}
           <motion.div variants={fadeUp} style={{ marginBottom: 72 }}>

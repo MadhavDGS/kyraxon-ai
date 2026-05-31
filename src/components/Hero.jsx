@@ -1,6 +1,7 @@
 import { motion, animate, useInView } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { useEffect, useRef, useState } from 'react';
+import Dither from './Dither';
 
 function AnimatedCounter({ from = 0, to, suffix = '' }) {
   const ref = useRef(null);
@@ -46,22 +47,38 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
+      {/* Background Dither Effect */}
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, opacity: 0.12, pointerEvents: 'auto' }}>
+        <Dither
+          waveColor={[0.8, 0.66, 0.3]}
+          disableAnimation={false}
+          enableMouseInteraction={true}
+          mouseRadius={0.4}
+          colorNum={4}
+          waveAmplitude={0.3}
+          waveFrequency={2.5}
+          waveSpeed={0.08}
+        />
+      </div>
+
       {/* Gold ambient glow — top left */}
       <div style={{
         position: 'absolute', top: 0, left: 0,
         width: '55%', height: '55%',
         background: 'radial-gradient(ellipse at top left, rgba(201,168,76,0.08) 0%, transparent 68%)',
         pointerEvents: 'none',
+        zIndex: 1,
       }} />
 
       {/* Gold top accent line */}
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: 2,
         background: 'linear-gradient(90deg, #c9a84c 0%, rgba(201,168,76,0.3) 40%, transparent 70%)',
+        zIndex: 1,
       }} />
 
-      <div className="site-container" style={{ width: '100%' }}>
-        <motion.div variants={container} initial="hidden" animate="show">
+      <div className="site-container" style={{ width: '100%', zIndex: 1, position: 'relative', pointerEvents: 'none' }}>
+        <motion.div variants={container} initial="hidden" animate="show" style={{ pointerEvents: 'auto' }}>
 
 
 
